@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============ HEAD: information ABOUT the page (not visible) ============ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Eleven destinations from Istanbul to Iceland, filterable by cities, nature and coast.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <title>Wander Atlas · Destinations</title>
+
+  <!-- Google Fonts: Fraunces (titles) and Inter (text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Order matters: theme.css (variables) BEFORE style.css (which uses them) -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER + NAVIGATION (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">🌍</span>
+        Wander Atlas
+      </a>
+
+      <!-- Phone menu without JavaScript: the label toggles the checkbox -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open the menu">
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">☰</label>
+
+      <nav class="nav" aria-label="Main menu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="destinations.html" aria-current="page">Destinations</a></li>
+          <li><a class="nav__link" href="journal.html">Journal</a></li>
+          <li><a class="nav__link" href="gallery.html">Gallery</a></li>
+          <li><a class="nav__link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ PAGE TITLE ============ -->
+    <section class="page-hero container">
+      <p class="eyebrow">Destinations</p>
+      <h1>Where to <span class="gradient-text">next?</span></h1>
+      <p class="lead">Eleven places, three moods. Pick a filter below — it works with pure CSS, no JavaScript!</p>
+    </section>
+
+    <!-- ============ FILTER + CARDS ============
+         The radio buttons and the cards are inside the same .destinations
+         box, so CSS :has() can "see" which radio is checked (style.css § 9). -->
+    <section class="destinations container" aria-label="Destination list">
+
+      <fieldset class="filter">
+        <legend class="visually-hidden">Filter destinations</legend>
+        <input type="radio" name="filter" id="filter-all" checked>
+        <label for="filter-all">🌐 All</label>
+        <input type="radio" name="filter" id="filter-city">
+        <label for="filter-city">🏙️ Cities</label>
+        <input type="radio" name="filter" id="filter-nature">
+        <label for="filter-nature">⛰️ Nature</label>
+        <input type="radio" name="filter" id="filter-coast">
+        <label for="filter-coast">🌊 Coast</label>
+      </fieldset>
+
+      <ul class="card-grid">
+
+        <!-- 👉 TRY: copy one <li> block, paste it, and change the photo and texts
+                    to add your own destination. data-type must be city, nature or coast. -->
+        <li class="card" data-type="city">
+          <div class="card__media">
+            <img src="images/galata.jpg" alt="Galata Tower above the rooftops of Istanbul" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🌉</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">Türkiye · 7 days</p>
+            <h2 class="h3">Istanbul — Galata</h2>
+            <p>Climb the tower at golden hour, then get lost in the steep streets of Karaköy.</p>
+            <ul class="tag-list"><li class="tag">History</li><li class="tag">Food</li><li class="tag">Ferries</li></ul>
+          </div>
+        </li>
+
+        <li class="card" data-type="city">
+          <div class="card__media">
+            <img src="images/blue-mosque.jpg" alt="The Blue Mosque with its six minarets at sunset" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🕌</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">Türkiye · 2 days</p>
+            <h2 class="h3">Istanbul — Sultanahmet</h2>
+            <p>Six minarets, twenty thousand blue tiles and a square full of history.</p>
+            <ul class="tag-list"><li class="tag">Architecture</li><li class="tag">Culture</li></ul>
+          </div>
+        </li>
+
+        <li class="card" data-type="city">
+          <div class="card__media">
+            <img src="images/kyoto.jpg" alt="A stone street in Kyoto leading to a pagoda at dusk" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🏯</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">Japan · 5 days</p>
+            <h2 class="h3">Kyoto</h2>
+            <p>Wake up at 5 a.m. and you will have the most beautiful streets all to yourself.</p>
+            <ul class="tag-list"><li class="tag">Temples</li><li class="tag">Calm</li></ul>
+          </div>
+        </li>
+
+        <li class="card" data-type="city">
+          <div class="card__media">
+            <img src="images/paris.jpg" alt="The Eiffel Tower under a soft blue and orange sky" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🗼</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">France · 4 days</p>
+            <h2 class="h3">Paris</h2>
+            <p>Croissants, museums and long walks along the Seine. Cliché? Yes. Worth it? Also yes.</p>
+            <ul class="tag-list"><li class="tag">Art</li><li class="tag">Bakeries</li></ul>
+          </div>
+        </li>
+
+        <li class="card" data-type="nature">
+          <div class="card__media">
+            <img src="images/cappadocia.jpg" alt="Colourful hot-air balloons over the rocky valleys of Cappadocia" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🎈</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">Türkiye · 3 days</p>
+            <h2 class="h3">Cappadocia</h2>
+            <p>A hundred balloons rising with the sun over fairy chimneys. Pure magic.</p>
+            <ul class="tag-list"><li class="tag">Sunrise</li><li class="tag">Hiking</li></ul>
+          </div>
+        </li>
+
+        <li class="card" data-type="nature">
+          <div class="card__media">
+            <img src="images/sahara.jpg" alt="A camel caravan crossing orange dunes in the Sahara" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🐪</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">Morocco · 3 days</p>
+            <h2 class="h3">Sahara Desert</h2>
+            <p>Camels, mint tea and a sky so full of stars it looks fake.</p>
+            <ul class="tag-list"><li class="tag">Adventure</li><li class="tag">Stars</li></ul>
+          </div>
+        </li>
+
+        <li class="card" data-type="nature">
+          <div class="card__media">
+            <img src="images/yukon.jpg" alt="Pine forest and snowy mountains in the Yukon, Canada" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🐻</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">Canada · 10 days</p>
+            <h2 class="h3">Yukon</h2>
+            <p>More bears than people. Glacier rivers, endless forests and total freedom.</p>
+            <ul class="tag-list"><li class="tag">Wild</li><li class="tag">Camping</li></ul>
+          </div>
+        </li>
+
+        <li class="card" data-type="nature">
+          <div class="card__media">
+            <img src="images/utah.jpg" alt="A yellow camper van driving between red rock formations in Utah" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🚐</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">USA · 8 days</p>
+            <h2 class="h3">Utah road trip</h2>
+            <p>A yellow van, red rocks and a playlist that lasted 2,000 kilometres.</p>
+            <ul class="tag-list"><li class="tag">Road trip</li><li class="tag">Desert</li></ul>
+          </div>
+        </li>
+
+        <li class="card" data-type="coast">
+          <div class="card__media">
+            <img src="images/iceland.jpg" alt="Black sand beach in front of the sharp Vestrahorn mountain in Iceland" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🌋</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">Iceland · 6 days</p>
+            <h2 class="h3">Vestrahorn</h2>
+            <p>Black sand, silver water and a mountain that looks like a dragon's back.</p>
+            <ul class="tag-list"><li class="tag">Photography</li><li class="tag">Cold</li></ul>
+          </div>
+        </li>
+
+        <li class="card" data-type="coast">
+          <div class="card__media">
+            <img src="images/el-nido.jpg" alt="Aerial view of a turquoise bay full of boats in El Nido" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🐠</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">Philippines · 5 days</p>
+            <h2 class="h3">El Nido</h2>
+            <p>Island hopping between limestone cliffs in water bluer than any filter.</p>
+            <ul class="tag-list"><li class="tag">Islands</li><li class="tag">Snorkeling</li></ul>
+          </div>
+        </li>
+
+        <li class="card" data-type="coast">
+          <div class="card__media">
+            <img src="images/tropical-beach.jpg" alt="Clear turquoise waves on a white sand beach" loading="lazy">
+            <span class="card__stamp" aria-hidden="true">🏝️</span>
+          </div>
+          <div class="card__body">
+            <p class="card__meta">Secret · ∞ days</p>
+            <h2 class="h3">The secret beach</h2>
+            <p>The first photo of this website. Where is it? Some places stay a secret. 🤫</p>
+            <ul class="tag-list"><li class="tag">Relax</li><li class="tag">Mystery</li></ul>
+          </div>
+        </li>
+
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">🌍</span> Wander Atlas</a>
+          <p>A personal travel journal built with HTML5 and CSS3 for the Web Technologies course.</p>
+        </div>
+        <nav aria-label="Footer menu">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML docs ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS docs ↗</a></li>
+            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2026 Wander Atlas · Kossi</p>
+        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">0 lines of JS</span></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

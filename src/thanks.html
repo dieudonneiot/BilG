@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============ HEAD: information ABOUT the page (not visible) ============ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your message has been sent.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <title>Wander Atlas · Thank you</title>
+
+  <!-- Google Fonts: Fraunces (titles) and Inter (text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Order matters: theme.css (variables) BEFORE style.css (which uses them) -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER + NAVIGATION (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">🌍</span>
+        Wander Atlas
+      </a>
+
+      <!-- Phone menu without JavaScript: the label toggles the checkbox -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open the menu">
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">☰</label>
+
+      <nav class="nav" aria-label="Main menu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="destinations.html">Destinations</a></li>
+          <li><a class="nav__link" href="journal.html">Journal</a></li>
+          <li><a class="nav__link" href="gallery.html">Gallery</a></li>
+          <li><a class="nav__link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- The contact form lands here. Look at the URL: your answers are in it! -->
+    <section class="container thanks">
+      <div>
+        <div class="thanks__plane" aria-hidden="true">✈️</div>
+        <h1>Message <span class="gradient-text">sent!</span></h1>
+        <p class="lead">Thank you for writing. Your message is on its way — I'll answer as soon as I land.</p>
+        <a class="btn btn--primary" href="index.html">Back to home <span class="arrow">→</span></a>
+        <a class="btn btn--ghost" href="destinations.html">Keep exploring</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">🌍</span> Wander Atlas</a>
+          <p>A personal travel journal built with HTML5 and CSS3 for the Web Technologies course.</p>
+        </div>
+        <nav aria-label="Footer menu">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML docs ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS docs ↗</a></li>
+            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2026 Wander Atlas · Kossi</p>
+        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">0 lines of JS</span></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

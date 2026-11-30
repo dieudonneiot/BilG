@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============ HEAD: information ABOUT the page (not visible) ============ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A photo gallery of travels with a pure-CSS lightbox.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <title>Wander Atlas · Gallery</title>
+
+  <!-- Google Fonts: Fraunces (titles) and Inter (text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Order matters: theme.css (variables) BEFORE style.css (which uses them) -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER + NAVIGATION (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">🌍</span>
+        Wander Atlas
+      </a>
+
+      <!-- Phone menu without JavaScript: the label toggles the checkbox -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open the menu">
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">☰</label>
+
+      <nav class="nav" aria-label="Main menu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="destinations.html">Destinations</a></li>
+          <li><a class="nav__link" href="journal.html">Journal</a></li>
+          <li><a class="nav__link" href="gallery.html" aria-current="page">Gallery</a></li>
+          <li><a class="nav__link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ PAGE TITLE ============ -->
+    <section class="page-hero container">
+      <p class="eyebrow">Gallery</p>
+      <h1>Through <span class="gradient-text">my lens</span></h1>
+      <p class="lead">Hover a photo to read its story, click it to see it big. The lightbox is made with the CSS <code>:target</code> selector.</p>
+    </section>
+
+    <!-- ============ PHOTO GRID ============
+         Each link points to an id (#photo-1…). When the URL ends with
+         #photo-1, the element with id="photo-1" becomes :target → visible. -->
+    <section class="container" id="gallery" aria-label="Photo gallery">
+      <ul class="gallery">
+        <li><a href="#photo-1"><img src="images/cappadocia.jpg" alt="Hot-air balloons over Cappadocia" loading="lazy"><span>Cappadocia, Türkiye</span></a></li>
+        <li><a href="#photo-2"><img src="images/galata.jpg" alt="Galata Tower in Istanbul" loading="lazy"><span>Galata, Istanbul</span></a></li>
+        <li><a href="#photo-3"><img src="images/paris.jpg" alt="The Eiffel Tower in Paris" loading="lazy"><span>Paris, France</span></a></li>
+        <li><a href="#photo-4"><img src="images/kyoto.jpg" alt="A pagoda at the end of a Kyoto street" loading="lazy"><span>Kyoto, Japan</span></a></li>
+        <li><a href="#photo-5"><img src="images/blue-mosque.jpg" alt="The Blue Mosque at sunset" loading="lazy"><span>Sultanahmet, Istanbul</span></a></li>
+        <li><a href="#photo-6"><img src="images/sahara.jpg" alt="Camel caravan in the Sahara" loading="lazy"><span>Sahara, Morocco</span></a></li>
+        <li><a href="#photo-7"><img src="images/iceland.jpg" alt="Vestrahorn mountain and black sand beach" loading="lazy"><span>Vestrahorn, Iceland</span></a></li>
+        <li><a href="#photo-8"><img src="images/el-nido.jpg" alt="Turquoise bay in El Nido" loading="lazy"><span>El Nido, Philippines</span></a></li>
+        <li><a href="#photo-9"><img src="images/yukon.jpg" alt="Mountains and forest in the Yukon" loading="lazy"><span>Yukon, Canada</span></a></li>
+        <li><a href="#photo-10"><img src="images/utah.jpg" alt="Yellow van among red rocks in Utah" loading="lazy"><span>Utah, USA</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ============ LIGHTBOXES (hidden until :target) ============ -->
+    <div class="lightbox" id="photo-1">
+      <a class="lightbox__close" href="#gallery" aria-label="Close">×</a>
+      <a class="lightbox__nav lightbox__nav--prev" href="#photo-10" aria-label="Previous photo">‹</a>
+      <figure><img src="images/cappadocia.jpg" alt="Hot-air balloons over Cappadocia"><figcaption>Cappadocia — a hundred balloons at sunrise.</figcaption></figure>
+      <a class="lightbox__nav lightbox__nav--next" href="#photo-2" aria-label="Next photo">›</a>
+    </div>
+    <div class="lightbox" id="photo-2">
+      <a class="lightbox__close" href="#gallery" aria-label="Close">×</a>
+      <a class="lightbox__nav lightbox__nav--prev" href="#photo-1" aria-label="Previous photo">‹</a>
+      <figure><img src="images/galata.jpg" alt="Galata Tower in Istanbul"><figcaption>Galata — seagulls everywhere, always.</figcaption></figure>
+      <a class="lightbox__nav lightbox__nav--next" href="#photo-3" aria-label="Next photo">›</a>
+    </div>
+    <div class="lightbox" id="photo-3">
+      <a class="lightbox__close" href="#gallery" aria-label="Close">×</a>
+      <a class="lightbox__nav lightbox__nav--prev" href="#photo-2" aria-label="Previous photo">‹</a>
+      <figure><img src="images/paris.jpg" alt="The Eiffel Tower in Paris"><figcaption>Paris — the view from Trocadéro.</figcaption></figure>
+      <a class="lightbox__nav lightbox__nav--next" href="#photo-4" aria-label="Next photo">›</a>
+    </div>
+    <div class="lightbox" id="photo-4">
+      <a class="lightbox__close" href="#gallery" aria-label="Close">×</a>
+      <a class="lightbox__nav lightbox__nav--prev" href="#photo-3" aria-label="Previous photo">‹</a>
+      <figure><img src="images/kyoto.jpg" alt="A pagoda at the end of a Kyoto street"><figcaption>Kyoto — Yasaka pagoda at blue hour.</figcaption></figure>
+      <a class="lightbox__nav lightbox__nav--next" href="#photo-5" aria-label="Next photo">›</a>
+    </div>
+    <div class="lightbox" id="photo-5">
+      <a class="lightbox__close" href="#gallery" aria-label="Close">×</a>
+      <a class="lightbox__nav lightbox__nav--prev" href="#photo-4" aria-label="Previous photo">‹</a>
+      <figure><img src="images/blue-mosque.jpg" alt="The Blue Mosque at sunset"><figcaption>Sultanahmet — six minarets in the evening light.</figcaption></figure>
+      <a class="lightbox__nav lightbox__nav--next" href="#photo-6" aria-label="Next photo">›</a>
+    </div>
+    <div class="lightbox" id="photo-6">
+      <a class="lightbox__close" href="#gallery" aria-label="Close">×</a>
+      <a class="lightbox__nav lightbox__nav--prev" href="#photo-5" aria-label="Previous photo">‹</a>
+      <figure><img src="images/sahara.jpg" alt="Camel caravan in the Sahara"><figcaption>Sahara — the caravan that carried our tents.</figcaption></figure>
+      <a class="lightbox__nav lightbox__nav--next" href="#photo-7" aria-label="Next photo">›</a>
+    </div>
+    <div class="lightbox" id="photo-7">
+      <a class="lightbox__close" href="#gallery" aria-label="Close">×</a>
+      <a class="lightbox__nav lightbox__nav--prev" href="#photo-6" aria-label="Previous photo">‹</a>
+      <figure><img src="images/iceland.jpg" alt="Vestrahorn mountain and black sand beach"><figcaption>Vestrahorn — black sand at midnight sun.</figcaption></figure>
+      <a class="lightbox__nav lightbox__nav--next" href="#photo-8" aria-label="Next photo">›</a>
+    </div>
+    <div class="lightbox" id="photo-8">
+      <a class="lightbox__close" href="#gallery" aria-label="Close">×</a>
+      <a class="lightbox__nav lightbox__nav--prev" href="#photo-7" aria-label="Previous photo">‹</a>
+      <figure><img src="images/el-nido.jpg" alt="Turquoise bay in El Nido"><figcaption>El Nido — the bay from above.</figcaption></figure>
+      <a class="lightbox__nav lightbox__nav--next" href="#photo-9" aria-label="Next photo">›</a>
+    </div>
+    <div class="lightbox" id="photo-9">
+      <a class="lightbox__close" href="#gallery" aria-label="Close">×</a>
+      <a class="lightbox__nav lightbox__nav--prev" href="#photo-8" aria-label="Previous photo">‹</a>
+      <figure><img src="images/yukon.jpg" alt="Mountains and forest in the Yukon"><figcaption>Yukon — no one around for 50 kilometres.</figcaption></figure>
+      <a class="lightbox__nav lightbox__nav--next" href="#photo-10" aria-label="Next photo">›</a>
+    </div>
+    <div class="lightbox" id="photo-10">
+      <a class="lightbox__close" href="#gallery" aria-label="Close">×</a>
+      <a class="lightbox__nav lightbox__nav--prev" href="#photo-9" aria-label="Previous photo">‹</a>
+      <figure><img src="images/utah.jpg" alt="Yellow van among red rocks in Utah"><figcaption>Utah — our yellow home for 8 days.</figcaption></figure>
+      <a class="lightbox__nav lightbox__nav--next" href="#photo-1" aria-label="Next photo">›</a>
+    </div>
+
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">🌍</span> Wander Atlas</a>
+          <p>A personal travel journal built with HTML5 and CSS3 for the Web Technologies course.</p>
+        </div>
+        <nav aria-label="Footer menu">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML docs ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS docs ↗</a></li>
+            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2026 Wander Atlas · Kossi</p>
+        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">0 lines of JS</span></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

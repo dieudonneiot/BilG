@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ============ HEAD: information ABOUT the page (not visible) ============ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Send a message to Wander Atlas about your next trip.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <title>Wander Atlas · Contact</title>
+
+  <!-- Google Fonts: Fraunces (titles) and Inter (text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Order matters: theme.css (variables) BEFORE style.css (which uses them) -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER + NAVIGATION (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">🌍</span>
+        Wander Atlas
+      </a>
+
+      <!-- Phone menu without JavaScript: the label toggles the checkbox -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open the menu">
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">☰</label>
+
+      <nav class="nav" aria-label="Main menu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Home</a></li>
+          <li><a class="nav__link" href="destinations.html">Destinations</a></li>
+          <li><a class="nav__link" href="journal.html">Journal</a></li>
+          <li><a class="nav__link" href="gallery.html">Gallery</a></li>
+          <li><a class="nav__link" href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ PAGE TITLE ============ -->
+    <section class="page-hero container">
+      <p class="eyebrow">Contact</p>
+      <h1>Let's <span class="gradient-text">talk travel</span></h1>
+      <p class="lead">Questions, ideas, or a place I absolutely must see? Send me a message.</p>
+    </section>
+
+    <!-- ============ INFO + FORM ============ -->
+    <section class="container contact-layout">
+
+      <aside class="contact-info">
+        <h2>Say hello 👋</h2>
+        <p>I usually answer within two days — faster if you tell me about a good restaurant.</p>
+        <ul>
+          <li>📍 Istanbul, Türkiye</li>
+          <li>✉️ <a href="mailto:hello@wanderatlas.example">hello@wanderatlas.example</a></li>
+          <li>🕐 Mon – Fri, 10:00 – 18:00</li>
+        </ul>
+      </aside>
+
+      <!-- The form sends its data to thanks.html (method="get" puts the
+           answers in the URL — look at the address bar after sending!).
+           "required", type="email", minlength… are checked by the browser itself. -->
+      <form class="form" action="thanks.html" method="get">
+
+        <div class="form__field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="Ada Lovelace" autocomplete="name" required minlength="2">
+        </div>
+
+        <div class="form__field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="ada@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="form__field">
+          <label for="destination">Dream destination</label>
+          <select id="destination" name="destination">
+            <option value="">— Choose one —</option>
+            <optgroup label="Cities">
+              <option>Istanbul</option>
+              <option>Kyoto</option>
+              <option>Paris</option>
+            </optgroup>
+            <optgroup label="Nature">
+              <option>Cappadocia</option>
+              <option>Sahara</option>
+              <option>Yukon</option>
+            </optgroup>
+            <optgroup label="Coast">
+              <option>Iceland</option>
+              <option>El Nido</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="form__field">
+          <label for="date">When do you want to go?</label>
+          <input type="date" id="date" name="date">
+        </div>
+
+        <fieldset>
+          <legend>What kind of traveller are you?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="style" value="explorer" checked><span>🧭 Explorer</span></label>
+            <label class="choice"><input type="radio" name="style" value="foodie"><span>🍜 Foodie</span></label>
+            <label class="choice"><input type="radio" name="style" value="photographer"><span>📷 Photographer</span></label>
+            <label class="choice"><input type="radio" name="style" value="relaxer"><span>🏖️ Beach lover</span></label>
+          </div>
+        </fieldset>
+
+        <div class="form__field form__field--full">
+          <label for="budget">Budget per day</label>
+          <input type="range" id="budget" name="budget" min="20" max="300" step="10" value="80">
+          <div class="range-labels" aria-hidden="true"><span>€20 · backpacker</span><span>€300 · luxury</span></div>
+        </div>
+
+        <div class="form__field form__field--full">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Tell me about your trip…" required minlength="10"></textarea>
+        </div>
+
+        <div class="form__field form__field--full">
+          <label class="checkbox"><input type="checkbox" name="newsletter" value="yes"> Send me new stories once a month</label>
+        </div>
+
+        <button class="btn btn--primary" type="submit">Send message <span class="arrow">✈</span></button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">🌍</span> Wander Atlas</a>
+          <p>A personal travel journal built with HTML5 and CSS3 for the Web Technologies course.</p>
+        </div>
+        <nav aria-label="Footer menu">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML docs ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS docs ↗</a></li>
+            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2026 Wander Atlas · Kossi</p>
+        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">0 lines of JS</span></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

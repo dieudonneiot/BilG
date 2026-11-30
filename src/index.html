@@ -1,11 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Kossi BilG</title>
+  <!-- ============ HEAD: information ABOUT the page (not visible) ============ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wander Atlas — Kossi's travel journal: stories, photos and tips from cities, deserts and coasts around the world.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
+  <title>Wander Atlas · Home</title>
+
+  <!-- Google Fonts: Fraunces (titles) and Inter (text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Order matters: theme.css (variables) BEFORE style.css (which uses them) -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <p>How are you feeling today?</p>
+
+  <!-- ============ HEADER + NAVIGATION (same on every page) ============ -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark" aria-hidden="true">🌍</span>
+        Wander Atlas
+      </a>
+
+      <!-- Phone menu without JavaScript: the label toggles the checkbox -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open the menu">
+      <label for="menu-toggle" class="menu-button" aria-hidden="true">☰</label>
+
+      <nav class="nav" aria-label="Main menu">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav__link" href="destinations.html">Destinations</a></li>
+          <li><a class="nav__link" href="journal.html">Journal</a></li>
+          <li><a class="nav__link" href="gallery.html">Gallery</a></li>
+          <li><a class="nav__link" href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO: the big first screen ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__content">
+        <p class="eyebrow">A travel journal by Kossi</p>
+        <h1 class="hero__title" id="hero-title">
+          <span>Collect</span>
+          <span><span class="gradient-text">moments,</span></span>
+          <span>not things.</span>
+        </h1>
+        <p class="lead">
+          From the rooftops of Istanbul to the dunes of the Sahara — stories,
+          photos and honest tips from the places that changed the way I see the world.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="destinations.html">Explore destinations <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="journal.html">Read the journal</a>
+        </div>
+      </div>
+
+      <figure class="hero__postcard" aria-hidden="true">
+        <img src="images/cappadocia.jpg" alt="">
+        <figcaption>Greetings from Cappadocia!</figcaption>
+      </figure>
+
+      <span class="scroll-hint" aria-hidden="true"></span>
+    </section>
+
+    <!-- ============ MARQUEE: scrolling city names ============
+         The list is repeated twice on purpose (see § 6 in style.css). -->
+    <div class="marquee" aria-hidden="true">
+      <ul class="marquee__track">
+        <li>Istanbul</li><li>Cappadocia</li><li>Kyoto</li><li>Paris</li><li>Sahara</li><li>Iceland</li><li>El Nido</li><li>Yukon</li><li>Utah</li>
+        <li>Istanbul</li><li>Cappadocia</li><li>Kyoto</li><li>Paris</li><li>Sahara</li><li>Iceland</li><li>El Nido</li><li>Yukon</li><li>Utah</li>
+      </ul>
+    </div>
+
+    <!-- ============ STATS ============ -->
+    <section class="section container" aria-label="Travel numbers">
+      <div class="stats">
+        <div class="stat"><span class="stat__number gradient-text">12</span> <span class="stat__label">Countries</span></div>
+        <div class="stat"><span class="stat__number gradient-text">48</span> <span class="stat__label">Cities</span></div>
+        <div class="stat"><span class="stat__number gradient-text">3.2k</span> <span class="stat__label">Photos</span></div>
+        <div class="stat"><span class="stat__number gradient-text">∞</span> <span class="stat__label">Cups of tea</span></div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED DESTINATIONS ============ -->
+    <section class="section container" aria-labelledby="featured-title">
+      <header class="section__head">
+        <p class="eyebrow">Featured</p>
+        <h2 id="featured-title">Places I can't stop thinking about</h2>
+        <p class="lead">Three trips, three completely different worlds. Hover over a card ✨</p>
+      </header>
+
+      <ul class="card-grid">
+        <li>
+          <article class="card">
+            <div class="card__media">
+              <img src="images/galata.jpg" alt="Galata Tower above Istanbul rooftops with seagulls in the sky" loading="lazy">
+              <span class="card__stamp" aria-hidden="true">🌉</span>
+            </div>
+            <div class="card__body">
+              <p class="card__meta">Türkiye · City</p>
+              <h3>Istanbul</h3>
+              <p>Two continents, a thousand seagulls and the best simit at sunrise on the ferry.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <div class="card__media">
+              <img src="images/kyoto.jpg" alt="A stone street in Kyoto leading to a wooden pagoda at dusk" loading="lazy">
+              <span class="card__stamp" aria-hidden="true">🏯</span>
+            </div>
+            <div class="card__body">
+              <p class="card__meta">Japan · City</p>
+              <h3>Kyoto</h3>
+              <p>Lantern-lit streets, quiet temples and the art of doing one thing perfectly.</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="card">
+            <div class="card__media">
+              <img src="images/sahara.jpg" alt="A camel caravan crossing orange sand dunes in the Sahara" loading="lazy">
+              <span class="card__stamp" aria-hidden="true">🐪</span>
+            </div>
+            <div class="card__body">
+              <p class="card__meta">Morocco · Nature</p>
+              <h3>Sahara</h3>
+              <p>A night under more stars than I knew existed. Silence has a sound out there.</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ QUOTE (parallax photo) ============ -->
+    <section class="quote-band" aria-label="Quote">
+      <div class="container">
+        <blockquote>
+          <p>“The world is a book, and those who do not travel read only one page.”</p>
+          <cite>— Saint Augustine</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ HOW I TRAVEL ============ -->
+    <section class="section container" aria-labelledby="how-title">
+      <header class="section__head">
+        <p class="eyebrow">My way</p>
+        <h2 id="how-title">How I travel</h2>
+      </header>
+
+      <div class="features">
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🎒</div>
+          <h3>Pack light</h3>
+          <p>One backpack, seven days of clothes. Everything else I need, I find on the road.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🚶🏾</div>
+          <h3>Walk everywhere</h3>
+          <p>The best places are never on the map. I walk at least 15&nbsp;km a day to find them.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🍜</div>
+          <h3>Eat like a local</h3>
+          <p>If there is a queue of locals in front of a tiny restaurant — that's where I eat.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CALL TO ACTION ============ -->
+    <section class="container" aria-labelledby="cta-title">
+      <div class="cta">
+        <h2 id="cta-title">Planning your next trip?</h2>
+        <p>Ask me anything — routes, budgets, where to find the best tea in Istanbul. I answer every message.</p>
+        <a class="btn btn--ghost" href="contact.html">Write to me <span class="arrow">→</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER (same on every page) ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">🌍</span> Wander Atlas</a>
+          <p>A personal travel journal built with HTML5 and CSS3 for the Web Technologies course.</p>
+        </div>
+        <nav aria-label="Footer menu">
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Learn</h2>
+          <ul>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML docs ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS docs ↗</a></li>
+            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash ↗</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© 2026 Wander Atlas · Kossi</p>
+        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">0 lines of JS</span></p>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>

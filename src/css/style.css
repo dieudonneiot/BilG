@@ -1,0 +1,1595 @@
+/* =====================================================================
+   STYLE.CSS — the layout and look of every page
+   ---------------------------------------------------------------------
+   Values (colours, fonts, sizes…) come from theme.css as var(--…).
+   The file is split into numbered sections. Use Ctrl+F with the
+   section number (for example "§ 7") to jump to a part.
+
+    § 1  Reset & base           § 9   Destinations + CSS-only filter
+    § 2  Typography             § 10  Journal (articles, table, FAQ)
+    § 3  Layout helpers         § 11  Gallery + CSS-only lightbox
+    § 4  Header & navigation    § 12  Contact form
+    § 5  Buttons                § 13  Thank-you page
+    § 6  Home hero + marquee    § 14  Footer
+    § 7  Cards                  § 15  Animations (@keyframes)
+    § 8  Sections (home page)   § 16  Responsive (@media)
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   § 1  RESET & BASE
+   Browsers add their own margins and sizes. We reset them so every
+   browser starts from the same point.
+   --------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;   /* width INCLUDES padding + border = easier maths */
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;  /* clicking #anchor links scrolls smoothly */
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.65;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;       /* no sideways scrolling on phones */
+}
+
+img {
+  display: block;           /* removes the small gap under images */
+  max-width: 100%;          /* an image is never wider than its box */
+  height: auto;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Visible outline when you navigate with the keyboard (Tab key).
+   Good for accessibility — try pressing Tab on any page! */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-s);
+}
+
+/* Text selected with the mouse gets our colours */
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+
+/* ---------------------------------------------------------------------
+   § 2  TYPOGRAPHY
+   --------------------------------------------------------------------- */
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 { font-size: var(--size-h2); }
+h3,
+.h3 { font-size: var(--size-h3); }   /* .h3 = "looks like an h3" for any tag */
+
+code {
+  padding: 0.1em 0.4em;
+  font-size: 0.9em;
+  border-radius: 6px;
+  background: var(--color-line);
+}
+
+p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
+
+/* Small label written ABOVE a title:  ✦ DISCOVER */
+.eyebrow {
+  display: inline-block;
+  font-size: var(--size-small);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: var(--space-xs);
+}
+
+.eyebrow::before {          /* ::before inserts content with CSS only */
+  content: "✦ ";
+}
+
+/* Text filled with a gradient: the background is clipped to the letters */
+.gradient-text {
+  background: var(--gradient-sunset);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  font-size: 1.2rem;
+  color: var(--color-ink-soft);
+  max-width: 60ch;          /* "ch" = width of the "0" character → ~60 letters per line */
+}
+
+
+/* ---------------------------------------------------------------------
+   § 3  LAYOUT HELPERS
+   --------------------------------------------------------------------- */
+
+/* Centres content and limits its width */
+.container {
+  width: min(100% - 2.5rem, var(--container-width));
+  margin-inline: auto;      /* = margin-left: auto + margin-right: auto */
+}
+
+.section {
+  padding-block: var(--space-xl);   /* = padding-top + padding-bottom */
+}
+
+.section__head {
+  text-align: center;
+  margin-bottom: var(--space-l);
+}
+
+.section__head .lead {
+  margin-inline: auto;
+  margin-top: var(--space-s);
+}
+
+/* Hidden for eyes, but still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* ---------------------------------------------------------------------
+   § 4  HEADER & NAVIGATION
+   The header sticks to the top. The phone menu opens WITHOUT JavaScript:
+   a hidden checkbox (#menu-toggle) is ticked when you click the ☰ label,
+   and the CSS selector  #menu-toggle:checked ~ .nav  shows the menu.
+   --------------------------------------------------------------------- */
+
+.site-header {
+  position: sticky;         /* stays at the top while you scroll */
+  top: 0;
+  z-index: 100;             /* above everything else */
+  background: color-mix(in srgb, var(--color-paper) 75%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);   /* frosted-glass effect */
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;   /* logo left, menu right */
+  min-height: 72px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.logo__mark {
+  display: grid;
+  place-items: center;      /* centres the emoji in both directions */
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--gradient-sunset);
+  font-size: 1.2rem;
+  transition: transform var(--speed-slow) var(--ease-bounce);
+}
+
+.logo:hover .logo__mark {
+  transform: rotate(360deg);   /* the globe spins on hover 🌍 */
+}
+
+.nav__list {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+.nav__link {
+  position: relative;
+  display: block;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-radius: var(--radius-pill);
+  transition: background var(--speed-fast), color var(--speed-fast);
+}
+
+.nav__link:hover {
+  background: var(--color-line);
+}
+
+/* The link of the CURRENT page has aria-current="page" in the HTML.
+   An attribute selector [ ] lets us style it differently. */
+.nav__link[aria-current="page"] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* The ☰ button + its checkbox: hidden on large screens (see § 16) */
+.menu-toggle,
+.menu-button {
+  display: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   § 5  BUTTONS
+   --------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.8rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition:
+    transform var(--speed-fast) var(--ease-bounce),
+    box-shadow var(--speed-fast);
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.03);   /* lifts up a little */
+  box-shadow: var(--shadow-lift);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);     /* pressed */
+}
+
+.btn--primary {
+  background: var(--gradient-sunset);
+  color: white;
+}
+
+.btn--ghost {
+  border-color: currentColor;   /* border uses the same colour as the text */
+  color: inherit;
+  background: transparent;
+}
+
+/* The arrow inside a button slides right on hover */
+.btn .arrow {
+  transition: transform var(--speed-fast);
+}
+.btn:hover .arrow {
+  transform: translateX(4px);
+}
+
+
+/* ---------------------------------------------------------------------
+   § 6  HOME HERO + MARQUEE
+   --------------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: calc(100vh - 72px);   /* full screen minus the header */
+  min-height: calc(100svh - 72px);  /* svh = correct height on phones */
+  padding-block: var(--space-l);
+  color: white;
+  /* Two backgrounds stacked: a dark gradient ON TOP of the photo.
+     The gradient keeps the white text readable. */
+  background:
+    linear-gradient(to top, rgb(20 16 40 / 0.85) 0%, rgb(20 16 40 / 0.1) 60%),
+    url("../images/galata.jpg") center / cover no-repeat;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__content {
+  max-width: 900px;
+}
+
+.hero__title {
+  font-size: var(--size-hero);
+  margin-block: var(--space-xs) var(--space-m);
+}
+
+/* Each line of the title slides in, one after the other (see § 15) */
+.hero__title > span {
+  display: block;
+  animation: rise-in var(--speed-slow) var(--ease-bounce) both;
+}
+.hero__title > span:nth-child(2) { animation-delay: 0.15s; }
+.hero__title > span:nth-child(3) { animation-delay: 0.3s; }
+
+.hero .lead {
+  color: rgb(255 255 255 / 0.85);
+  margin-bottom: var(--space-m);
+  animation: rise-in var(--speed-slow) 0.45s both;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  animation: rise-in var(--speed-slow) 0.6s both;
+}
+
+/* Floating "postcard" in the top-right corner */
+.hero__postcard {
+  position: absolute;
+  top: var(--space-l);
+  right: 6%;
+  width: 230px;
+  padding: 10px 10px 14px;
+  background: white;
+  color: var(--color-ink);
+  border-radius: 6px;
+  box-shadow: var(--shadow-lift);
+  transform: rotate(6deg);
+  animation: float 6s ease-in-out infinite;
+  z-index: -1;
+}
+
+.hero__postcard img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;          /* fills the box without stretching */
+  border-radius: 3px;
+}
+
+.hero__postcard figcaption {
+  font-family: var(--font-display);
+  font-style: italic;
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* Little mouse icon that bounces: "scroll down" */
+.scroll-hint {
+  position: absolute;
+  bottom: var(--space-m);
+  right: var(--space-m);
+  width: 28px;
+  height: 46px;
+  border: 2px solid rgb(255 255 255 / 0.7);
+  border-radius: 20px;
+}
+
+.scroll-hint::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: white;
+  animation: scroll-dot 1.8s infinite;
+}
+
+/* MARQUEE: a band of words that scrolls forever.
+   The list is written TWICE in the HTML; we move it by -50% so the
+   second copy takes the place of the first → no visible jump. */
+.marquee {
+  overflow: hidden;
+  padding-block: 1.1rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  /* mask fades the left and right edges */
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-style: italic;
+  animation: marquee var(--marquee-duration) linear infinite;
+}
+
+.marquee:hover .marquee__track {
+  animation-play-state: paused;   /* hover to pause */
+}
+
+.marquee__track li::after {
+  content: "✺";
+  margin-left: 3rem;
+  color: var(--color-accent);
+  font-style: normal;
+}
+
+
+/* ---------------------------------------------------------------------
+   § 7  CARDS
+   A destination card: photo + text. The photo zooms on hover, the
+   whole card lifts. Used on the home page and the destinations page.
+   --------------------------------------------------------------------- */
+
+.card-grid {
+  display: grid;
+  /* As many columns of at least 280px as fit. No media query needed!
+     👉 TRY: change 280px to 400px and resize the window. */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-m);
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-radius: var(--radius-m);
+  overflow: hidden;           /* the zoomed image stays inside the corners */
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform var(--speed-slow) var(--ease-bounce),
+    box-shadow var(--speed-slow);
+}
+
+.card:hover {
+  transform: translateY(-8px) rotate(-0.6deg);
+  box-shadow: var(--shadow-lift);
+}
+
+.card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+
+.card:hover .card__media img {
+  transform: scale(1.1);
+}
+
+/* Round "stamp" with a country flag, rotated like a passport stamp */
+.card__stamp {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  font-size: 1.6rem;
+  background: rgb(255 255 255 / 0.9);
+  border: 2px dashed var(--color-accent);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  transition: transform var(--speed-slow) var(--ease-bounce);
+}
+
+.card:hover .card__stamp {
+  transform: rotate(10deg) scale(1.15);
+}
+
+.card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;                    /* fills the remaining height of the card */
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.card__meta {
+  font-size: var(--size-small);
+  color: var(--color-ink-soft);
+}
+
+.card__body p {
+  color: var(--color-ink-soft);
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;           /* pushes the tags to the bottom of the card */
+  padding-top: 0.6rem;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
+}
+
+
+/* ---------------------------------------------------------------------
+   § 8  SECTIONS OF THE HOME PAGE
+   --------------------------------------------------------------------- */
+
+/* --- Stats strip: 4 numbers in a row --- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-m);
+  text-align: center;
+}
+
+.stat__number {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat__label {
+  color: var(--color-ink-soft);
+  font-size: var(--size-small);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* --- "How I travel": 3 feature boxes --- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-m);
+}
+
+.feature {
+  padding: var(--space-m);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  transition: border-color var(--speed-fast), transform var(--speed-fast);
+}
+
+.feature:hover {
+  border-color: var(--color-accent);
+  transform: translateY(-4px);
+}
+
+.feature__icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: var(--space-s);
+  font-size: 1.9rem;
+  border-radius: var(--radius-m);
+  background: var(--gradient-sunset);
+}
+
+.feature h3 { margin-bottom: 0.5rem; }
+.feature p  { color: var(--color-ink-soft); }
+
+/* --- Big quote on a photo that stays still while you scroll --- */
+.quote-band {
+  padding-block: var(--space-xl);
+  color: white;
+  text-align: center;
+  background:
+    linear-gradient(rgb(29 26 47 / 0.55), rgb(29 26 47 / 0.55)),
+    url("../images/cappadocia.jpg") center / cover;
+  background-attachment: fixed;   /* "parallax": the photo doesn't move */
+}
+
+.quote-band blockquote {
+  max-width: 850px;
+  margin-inline: auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.quote-band cite {
+  display: block;
+  margin-top: var(--space-s);
+  font-family: var(--font-body);
+  font-size: var(--size-small);
+  font-style: normal;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* --- Call-to-action box at the bottom of the home page --- */
+.cta {
+  position: relative;
+  padding: var(--space-l) var(--space-m);
+  text-align: center;
+  color: white;
+  border-radius: calc(var(--radius-m) * 2);
+  background: var(--gradient-sunset);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Two decorative circles drawn with pseudo-elements */
+.cta::before,
+.cta::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.15);
+  z-index: -1;
+}
+.cta::before { width: 320px; height: 320px; top: -120px; left: -80px; }
+.cta::after  { width: 220px; height: 220px; bottom: -90px; right: -40px; }
+
+.cta p {
+  max-width: 50ch;
+  margin: var(--space-s) auto var(--space-m);
+  font-size: 1.15rem;
+}
+
+.cta .btn--ghost:hover {
+  background: white;
+  color: var(--color-accent);
+}
+
+
+/* ---------------------------------------------------------------------
+   INNER PAGE HEADER (all pages except home)
+   --------------------------------------------------------------------- */
+
+.page-hero {
+  position: relative;
+  padding-block: var(--space-xl) var(--space-l);
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* A soft coloured "blob" behind the title, made with a radial gradient */
+.page-hero::before {
+  content: "";
+  position: absolute;
+  inset: -40% 10% auto;       /* top / left-right / bottom */
+  height: 140%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-2) 45%, transparent), transparent);
+  filter: blur(30px);
+  z-index: -1;
+  animation: breathe 8s ease-in-out infinite;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  margin-bottom: var(--space-s);
+}
+
+.page-hero .lead {
+  margin-inline: auto;
+}
+
+
+/* ---------------------------------------------------------------------
+   § 9  DESTINATIONS + CSS-ONLY FILTER
+   The filter buttons are <label>s of hidden radio buttons. The parent
+   selector :has() checks which radio is checked and hides the cards
+   that don't match.   Example in plain words:
+   "IF the .destinations box HAS #filter-city checked,
+    THEN hide every .card whose data-type is NOT city."
+   --------------------------------------------------------------------- */
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: var(--space-l);
+  border: 0;
+}
+
+.filter input {
+  position: absolute;
+  opacity: 0;               /* invisible, but still usable by keyboard */
+}
+
+.filter label {
+  padding: 0.6rem 1.3rem;
+  font-weight: 600;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: all var(--speed-fast);
+}
+
+.filter label:hover {
+  border-color: var(--color-accent);
+}
+
+/* "+" = the element right after. The label after a checked radio: */
+.filter input:checked + label {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.filter input:focus-visible + label {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.destinations:has(#filter-city:checked)   .card:not([data-type="city"]),
+.destinations:has(#filter-nature:checked) .card:not([data-type="nature"]),
+.destinations:has(#filter-coast:checked)  .card:not([data-type="coast"]) {
+  display: none;
+}
+
+/* Cards that stay visible pop in again */
+.destinations .card {
+  animation: pop-in var(--speed-slow) var(--ease-bounce) both;
+}
+
+
+/* ---------------------------------------------------------------------
+   § 10  JOURNAL (articles, timeline, table, FAQ)
+   --------------------------------------------------------------------- */
+
+/* Featured article: photo on the left, text on the right */
+.post-featured {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: var(--space-l);
+  align-items: center;
+}
+
+.post-featured figure {
+  position: relative;
+}
+
+.post-featured img {
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-lift);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* A coloured frame offset behind the photo */
+.post-featured figure::before {
+  content: "";
+  position: absolute;
+  inset: -22px 22px 52px -22px;   /* top right bottom left */
+  border: 3px solid var(--color-accent);
+  border-radius: var(--radius-m);
+  z-index: -1;
+}
+
+figcaption {
+  margin-top: 0.8rem;
+  font-size: var(--size-small);
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+
+.post-featured h2 {
+  margin-bottom: var(--space-s);
+}
+
+.post-featured blockquote {
+  margin-block: var(--space-m);
+  padding-left: var(--space-s);
+  border-left: 4px solid var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+/* "Drop cap": the paragraph right after the date (+ = next sibling)
+   gets a huge first letter */
+.post-featured .card__meta + p::first-letter {
+  float: left;
+  margin: 0.1em 0.12em 0 0;
+  font-family: var(--font-display);
+  font-size: 3.6em;
+  line-height: 0.8;
+  color: var(--color-accent);
+}
+
+/* --- Timeline: a vertical line with dots --- */
+.timeline {
+  position: relative;
+  max-width: 760px;
+  margin-inline: auto;
+  list-style: none;
+}
+
+.timeline::before {           /* the vertical line */
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  width: 3px;
+  background: linear-gradient(var(--color-accent), var(--color-accent-2), transparent);
+}
+
+.timeline__item {
+  position: relative;
+  padding: 0 0 var(--space-m) 64px;
+}
+
+.timeline__item::before {     /* the dot */
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 9px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 4px solid var(--color-accent);
+  transition: transform var(--speed-fast) var(--ease-bounce), background var(--speed-fast);
+}
+
+.timeline__item:hover::before {
+  transform: scale(1.35);
+  background: var(--color-accent);
+}
+
+.timeline__item time {
+  font-size: var(--size-small);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.timeline__item h3 {
+  margin-block: 0.2rem 0.4rem;
+}
+
+.timeline__item p {
+  color: var(--color-ink-soft);
+}
+
+/* --- Budget table --- */
+.table-wrap {
+  overflow-x: auto;           /* the table can scroll sideways on phones */
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-soft);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;  /* merges the double borders into one */
+  background: var(--color-surface);
+  min-width: 560px;
+}
+
+caption {
+  caption-side: bottom;
+  padding: 0.8rem;
+  font-size: var(--size-small);
+  color: var(--color-ink-soft);
+}
+
+th,
+td {
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+}
+
+thead th {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {   /* zebra stripes: every second row */
+  background: color-mix(in srgb, var(--color-line) 45%, transparent);
+}
+
+tbody tr:hover {
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--color-ink);
+}
+
+td:last-child,
+th:last-child {
+  text-align: right;
+}
+
+/* --- FAQ: <details> opens and closes WITHOUT JavaScript --- */
+.faq {
+  max-width: 760px;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-s);
+}
+
+.faq details {
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  transition: border-color var(--speed-fast);
+}
+
+.faq details[open] {
+  border-color: var(--color-accent);
+}
+
+.faq summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;           /* removes the default triangle */
+}
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  color: var(--color-accent);
+  transition: transform var(--speed-fast);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);   /* "+" becomes "×" */
+}
+
+.faq details p {
+  margin-top: 0.7rem;
+  color: var(--color-ink-soft);
+}
+
+
+/* ---------------------------------------------------------------------
+   § 11  GALLERY + CSS-ONLY LIGHTBOX
+   - The grid is a "masonry-like" layout: some photos span 2 rows/columns.
+   - Clicking a photo goes to #photo-3 (for example). The :target
+     selector styles the element whose id is in the URL → the lightbox
+     appears. Clicking "×" goes to #gallery → it disappears again.
+   --------------------------------------------------------------------- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px;
+  grid-auto-flow: dense;      /* fills the holes automatically */
+  gap: 14px;
+  list-style: none;
+}
+
+.gallery li:nth-child(1),
+.gallery li:nth-child(6) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.gallery li:nth-child(4),
+.gallery li:nth-child(9) {
+  grid-row: span 2;
+}
+
+.gallery a {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--speed-slow), filter var(--speed-slow);
+}
+
+/* Caption that slides up from the bottom on hover */
+.gallery a span {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 2rem 1rem 0.9rem;
+  color: white;
+  font-weight: 600;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  transform: translateY(100%);
+  transition: transform var(--speed-slow) var(--ease-bounce);
+}
+
+.gallery a:hover img,
+.gallery a:focus-visible img {
+  transform: scale(1.08);
+  filter: saturate(1.3);
+}
+
+.gallery a:hover span,
+.gallery a:focus-visible span {
+  transform: translateY(0);
+}
+
+/* When one photo is hovered, the others become grey.
+   :has(a:hover) = "the gallery contains a hovered link" */
+.gallery:has(a:hover) a:not(:hover) img {
+  filter: grayscale(1) brightness(0.8);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;                   /* covers the whole screen */
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: var(--space-m);
+  background: rgb(10 8 20 / 0.92);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--speed-slow), visibility var(--speed-slow);
+}
+
+.lightbox:target {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox figure {
+  max-width: 1000px;
+  transform: scale(0.85);
+  transition: transform var(--speed-slow) var(--ease-bounce);
+}
+
+.lightbox:target figure {
+  transform: scale(1);
+}
+
+.lightbox img {
+  max-height: 78vh;
+  margin-inline: auto;
+  border-radius: var(--radius-s);
+}
+
+.lightbox figcaption {
+  color: white;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.lightbox__close,
+.lightbox__nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 1.6rem;
+  color: white;
+  text-decoration: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+  transition: background var(--speed-fast);
+}
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+  background: var(--color-accent);
+}
+
+.lightbox__close { top: 20px; right: 20px; }
+.lightbox__nav--prev { left: 20px; top: 50%; translate: 0 -50%; }
+.lightbox__nav--next { right: 20px; top: 50%; translate: 0 -50%; }
+
+
+/* ---------------------------------------------------------------------
+   § 12  CONTACT FORM
+   --------------------------------------------------------------------- */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--space-l);
+  align-items: start;
+}
+
+.contact-info {
+  position: sticky;           /* stays visible while you scroll the form */
+  top: 100px;
+  padding: var(--space-m);
+  border-radius: var(--radius-m);
+  color: white;
+  background:
+    linear-gradient(160deg, rgb(43 58 103 / 0.9), rgb(255 107 74 / 0.85)),
+    url("../images/iceland.jpg") center / cover;
+}
+
+.contact-info h2 {
+  font-size: 2rem;
+  margin-bottom: var(--space-s);
+}
+
+.contact-info ul {
+  list-style: none;
+  margin-top: var(--space-m);
+  display: grid;
+  gap: var(--space-s);
+}
+
+.contact-info a {
+  color: white;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* two columns of fields */
+  gap: 1.3rem;
+  padding: var(--space-m);
+  border-radius: var(--radius-m);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form__field--full,
+.form fieldset,
+.form .btn {
+  grid-column: 1 / -1;        /* from the first to the last column = full width */
+}
+
+.form label,
+.form legend {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* The red * after required fields, added by CSS */
+.form__field:has(:required) > label::after {
+  content: " *";
+  color: var(--color-accent);
+}
+
+.form input:not([type="radio"], [type="checkbox"], [type="range"]),
+.form select,
+.form textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-s);
+  transition: border-color var(--speed-fast), box-shadow var(--speed-fast);
+}
+
+.form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 20%, transparent);
+}
+
+/* :user-invalid = the field is wrong AND the user already touched it.
+   (Plain :invalid would make empty fields red before you even type.) */
+.form :user-invalid {
+  border-color: #e0245e;
+}
+
+.form :user-valid {
+  border-color: #2ecc71;
+}
+
+.form fieldset {
+  border: 2px dashed var(--color-line);
+  border-radius: var(--radius-m);
+  padding: 1rem 1.2rem 1.2rem;
+}
+
+.form legend {
+  padding-inline: 0.5rem;
+}
+
+/* Radio "chips": the real radio is hidden, the label looks like a button */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.choice span {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all var(--speed-fast);
+}
+
+.choice input:checked + span {
+  background: var(--gradient-sunset);
+  border-color: transparent;
+  color: white;
+  transform: scale(1.05);
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* accent-color: one line to recolour checkboxes and sliders */
+.form input[type="checkbox"],
+.form input[type="range"] {
+  accent-color: var(--color-accent);
+}
+
+.form input[type="range"] {
+  width: 100%;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--size-small);
+  color: var(--color-ink-soft);
+}
+
+.checkbox {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  font-weight: 400 !important;
+}
+
+.checkbox input {
+  width: 20px;
+  height: 20px;
+}
+
+.form .btn {
+  justify-self: start;
+}
+
+
+/* ---------------------------------------------------------------------
+   § 13  THANK-YOU PAGE
+   --------------------------------------------------------------------- */
+
+.thanks {
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  text-align: center;
+}
+
+.thanks__plane {
+  font-size: 5rem;
+  animation: fly 3s ease-in-out infinite;
+}
+
+.thanks h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  margin-block: var(--space-s);
+}
+
+.thanks .lead {
+  margin: 0 auto var(--space-m);
+}
+
+.thanks .btn {
+  margin: 0.3rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   § 14  FOOTER
+   --------------------------------------------------------------------- */
+
+.site-footer {
+  margin-top: var(--space-xl);
+  padding-block: var(--space-l) var(--space-m);
+  color: #d8d4e8;
+  background: var(--color-deep);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-l);
+}
+
+.site-footer .logo {
+  color: white;
+  margin-bottom: var(--space-s);
+}
+
+.site-footer h2 {
+  font-family: var(--font-body);
+  font-size: var(--size-small);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: white;
+  margin-bottom: var(--space-s);
+}
+
+.site-footer ul {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--speed-fast), padding var(--speed-fast);
+}
+
+.site-footer a:hover {
+  color: var(--color-accent-2);
+  padding-left: 6px;
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
+  padding-top: var(--space-m);
+  border-top: 1px solid rgb(255 255 255 / 0.12);
+  font-size: var(--size-small);
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgb(255 255 255 / 0.25);
+}
+
+
+/* ---------------------------------------------------------------------
+   § 15  ANIMATIONS
+   @keyframes describe the steps of an animation. Elements use them
+   with:  animation: NAME DURATION TIMING DELAY ITERATIONS;
+   --------------------------------------------------------------------- */
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: rotate(6deg) translateY(0); }
+  50%      { transform: rotate(3deg) translateY(-18px); }
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes scroll-dot {
+  0%   { opacity: 0; transform: translateY(0); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1);    opacity: 0.9; }
+  50%      { transform: scale(1.15); opacity: 0.6; }
+}
+
+@keyframes fly {
+  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
+  50%      { transform: translate(30px, -20px) rotate(6deg); }
+}
+
+/* Respect people who turned OFF animations in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   § 16  RESPONSIVE DESIGN
+   @media (max-width: X) → the rules inside only apply when the screen
+   is narrower than X. Resize your browser window to watch it change!
+   --------------------------------------------------------------------- */
+
+/* ---- Tablets ---- */
+@media (max-width: 960px) {
+  .features,
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--space-l);
+  }
+
+  .post-featured,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info {
+    position: static;
+  }
+
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero__postcard {
+    display: none;
+  }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 720px) {
+  :root {
+    --space-xl: 4.5rem;
+  }
+
+  /* The checkbox stays invisible but can be reached with the Tab key */
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  /* The ☰ button appears */
+  .menu-button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    font-size: 1.5rem;
+    border-radius: 50%;
+    background: var(--color-line);
+    cursor: pointer;
+  }
+
+  /* The menu is a panel under the header, closed by default */
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--color-paper);
+    border-bottom: 1px solid var(--color-line);
+    box-shadow: var(--shadow-soft);
+    /* Closed: 0 height, nothing visible */
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;         /* closed links can't be reached with Tab */
+    transition: clip-path var(--speed-slow) ease, visibility var(--speed-slow);
+  }
+
+  .nav__list {
+    flex-direction: column;
+    padding: var(--space-s) 1.25rem var(--space-m);
+  }
+
+  .nav__link {
+    padding: 0.9rem 1rem;
+    font-size: 1.1rem;
+  }
+
+  /* "~" = any sibling AFTER. When the checkbox is ticked, open the menu */
+  .menu-toggle:checked ~ .nav {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+  }
+
+  .menu-toggle:focus-visible ~ .menu-button {
+    outline: 3px solid var(--color-accent);
+  }
+
+  .features,
+  .site-footer__grid,
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-auto-rows: 160px;
+  }
+
+  .post-featured figure::before {
+    inset: -10px 10px 52px -10px;   /* smaller frame so it fits the screen */
+  }
+
+  .quote-band {
+    background-attachment: scroll;  /* "fixed" is buggy on phones */
+  }
+
+  .scroll-hint {
+    display: none;
+  }
+
+  .lightbox__nav {
+    top: auto;
+    bottom: 20px;
+    translate: none;
+  }
+}
+
+/* On the photo of the hero, the coral label is too dark → use amber */
+.hero .eyebrow {
+  color: var(--color-accent-2);
+}
+
+/* The two <p> of the footer bottom row sit side by side → no extra top space */
+.site-footer__bottom p + p {
+  margin-top: 0;
+}
