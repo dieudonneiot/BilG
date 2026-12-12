@@ -1,43 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <!-- ============ HEAD: information ABOUT the page (not visible) ============ -->
+  <!-- Sayfa ayarları -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Wander Atlas — Kossi's travel journal: stories, photos and tips from cities, deserts and coasts around the world.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
-  <title>Wander Atlas · Home</title>
+  <meta name="description" content="Wander Atlas, Kossi'nin şehirler, çöller ve sahillerden gezi notları, fotoğraflar ve öneriler paylaştığı seyahat günlüğü.">
+  <title>Wander Atlas · Ana Sayfa</title>
 
-  <!-- Google Fonts: Fraunces (titles) and Inter (text) -->
+  <!-- Başlıklarda Fraunces, metinlerde Inter kullanılıyor. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Order matters: theme.css (variables) BEFORE style.css (which uses them) -->
+  <!-- Önce tema değişkenleri, ardından sayfa stilleri yükleniyor. -->
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ============ HEADER + NAVIGATION (same on every page) ============ -->
+  <!-- Üst menü -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="logo" href="index.html">
-        <span class="logo__mark" aria-hidden="true">🌍</span>
+        <span class="logo__mark" aria-hidden="true">WA</span>
         Wander Atlas
       </a>
 
-      <!-- Phone menu without JavaScript: the label toggles the checkbox -->
-      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open the menu">
+      <!-- Mobil menü JavaScript kullanmadan açılıyor. -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Menüyü aç">
       <label for="menu-toggle" class="menu-button" aria-hidden="true">☰</label>
 
-      <nav class="nav" aria-label="Main menu">
+      <nav class="nav" aria-label="Ana menü">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html" aria-current="page">Home</a></li>
-          <li><a class="nav__link" href="destinations.html">Destinations</a></li>
-          <li><a class="nav__link" href="journal.html">Journal</a></li>
-          <li><a class="nav__link" href="gallery.html">Gallery</a></li>
-          <li><a class="nav__link" href="contact.html">Contact</a></li>
+          <li><a class="nav__link" href="index.html" aria-current="page">Ana Sayfa</a></li>
+          <li><a class="nav__link" href="destinations.html">Destinasyonlar</a></li>
+          <li><a class="nav__link" href="journal.html">Gezi Günlüğü</a></li>
+          <li><a class="nav__link" href="gallery.html">Galeri</a></li>
+          <li><a class="nav__link" href="contact.html">İletişim</a></li>
         </ul>
       </nav>
     </div>
@@ -45,179 +44,175 @@
 
   <main>
 
-    <!-- ============ HERO: the big first screen ============ -->
+    <!-- Giriş alanı -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero__content">
-        <p class="eyebrow">A travel journal by Kossi</p>
+        <p class="eyebrow">Kossi'nin seyahat günlüğü</p>
         <h1 class="hero__title" id="hero-title">
-          <span>Collect</span>
-          <span><span class="gradient-text">moments,</span></span>
-          <span>not things.</span>
+          <span>Eşyaları değil,</span>
+          <span><span class="gradient-text">anıları</span></span>
+          <span>biriktir.</span>
         </h1>
         <p class="lead">
-          From the rooftops of Istanbul to the dunes of the Sahara — stories,
-          photos and honest tips from the places that changed the way I see the world.
+          İstanbul'un çatılarından Sahra'nın kum tepelerine uzanan yolculuklardan
+          hikâyeler, fotoğraflar ve samimi öneriler.
         </p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="destinations.html">Explore destinations <span class="arrow">→</span></a>
-          <a class="btn btn--ghost" href="journal.html">Read the journal</a>
+          <a class="btn btn--primary" href="destinations.html">Destinasyonları keşfet <span class="arrow">→</span></a>
+          <a class="btn btn--ghost" href="journal.html">Gezi günlüğünü oku</a>
         </div>
       </div>
 
       <figure class="hero__postcard" aria-hidden="true">
         <img src="images/cappadocia.jpg" alt="">
-        <figcaption>Greetings from Cappadocia!</figcaption>
+        <figcaption>Kapadokya'dan selamlar!</figcaption>
       </figure>
 
       <span class="scroll-hint" aria-hidden="true"></span>
     </section>
 
-    <!-- ============ MARQUEE: scrolling city names ============
-         The list is repeated twice on purpose (see § 6 in style.css). -->
+    <!-- Kesintisiz kayan şehir şeridi için liste iki kez yazıldı. -->
     <div class="marquee" aria-hidden="true">
       <ul class="marquee__track">
-        <li>Istanbul</li><li>Cappadocia</li><li>Kyoto</li><li>Paris</li><li>Sahara</li><li>Iceland</li><li>El Nido</li><li>Yukon</li><li>Utah</li>
-        <li>Istanbul</li><li>Cappadocia</li><li>Kyoto</li><li>Paris</li><li>Sahara</li><li>Iceland</li><li>El Nido</li><li>Yukon</li><li>Utah</li>
+        <li>İstanbul</li><li>Kapadokya</li><li>Kyoto</li><li>Paris</li><li>Sahra</li><li>İzlanda</li><li>El Nido</li><li>Yukon</li><li>Utah</li>
+        <li>İstanbul</li><li>Kapadokya</li><li>Kyoto</li><li>Paris</li><li>Sahra</li><li>İzlanda</li><li>El Nido</li><li>Yukon</li><li>Utah</li>
       </ul>
     </div>
 
-    <!-- ============ STATS ============ -->
-    <section class="section container" aria-label="Travel numbers">
+    <!-- Seyahat istatistikleri -->
+    <section class="section container" aria-label="Seyahat istatistikleri">
       <div class="stats">
-        <div class="stat"><span class="stat__number gradient-text">12</span> <span class="stat__label">Countries</span></div>
-        <div class="stat"><span class="stat__number gradient-text">48</span> <span class="stat__label">Cities</span></div>
-        <div class="stat"><span class="stat__number gradient-text">3.2k</span> <span class="stat__label">Photos</span></div>
-        <div class="stat"><span class="stat__number gradient-text">∞</span> <span class="stat__label">Cups of tea</span></div>
+        <div class="stat"><span class="stat__number gradient-text">12</span> <span class="stat__label">Ülke</span></div>
+        <div class="stat"><span class="stat__number gradient-text">48</span> <span class="stat__label">Şehir</span></div>
+        <div class="stat"><span class="stat__number gradient-text">3,2 bin</span> <span class="stat__label">Fotoğraf</span></div>
+        <div class="stat"><span class="stat__number gradient-text">∞</span> <span class="stat__label">Fincan çay</span></div>
       </div>
     </section>
 
-    <!-- ============ FEATURED DESTINATIONS ============ -->
+    <!-- Öne çıkan destinasyonlar -->
     <section class="section container" aria-labelledby="featured-title">
       <header class="section__head">
-        <p class="eyebrow">Featured</p>
-        <h2 id="featured-title">Places I can't stop thinking about</h2>
-        <p class="lead">Three trips, three completely different worlds. Hover over a card ✨</p>
+        <p class="eyebrow">Öne çıkanlar</p>
+        <h2 id="featured-title">Aklımdan çıkmayan yerler</h2>
+        <p class="lead">Üç yolculuk, birbirinden farklı üç dünya.</p>
       </header>
 
       <ul class="card-grid">
         <li>
           <article class="card">
             <div class="card__media">
-              <img src="images/galata.jpg" alt="Galata Tower above Istanbul rooftops with seagulls in the sky" loading="lazy">
-              <span class="card__stamp" aria-hidden="true">🌉</span>
+              <img src="images/galata.jpg" alt="İstanbul çatılarının üzerinde yükselen Galata Kulesi" loading="lazy">
             </div>
             <div class="card__body">
-              <p class="card__meta">Türkiye · City</p>
-              <h3>Istanbul</h3>
-              <p>Two continents, a thousand seagulls and the best simit at sunrise on the ferry.</p>
+              <p class="card__meta">Türkiye · Şehir</p>
+              <h3>İstanbul</h3>
+              <p>İki kıta, martı sesleri ve vapurda gün doğumunda yenen sıcacık bir simit.</p>
             </div>
           </article>
         </li>
         <li>
           <article class="card">
             <div class="card__media">
-              <img src="images/kyoto.jpg" alt="A stone street in Kyoto leading to a wooden pagoda at dusk" loading="lazy">
-              <span class="card__stamp" aria-hidden="true">🏯</span>
+              <img src="images/kyoto.jpg" alt="Alacakaranlıkta ahşap bir pagodaya uzanan Kyoto sokağı" loading="lazy">
             </div>
             <div class="card__body">
-              <p class="card__meta">Japan · City</p>
+              <p class="card__meta">Japonya · Şehir</p>
               <h3>Kyoto</h3>
-              <p>Lantern-lit streets, quiet temples and the art of doing one thing perfectly.</p>
+              <p>Fenerlerle aydınlanan sokaklar, sessiz tapınaklar ve sadeliğin güzelliği.</p>
             </div>
           </article>
         </li>
         <li>
           <article class="card">
             <div class="card__media">
-              <img src="images/sahara.jpg" alt="A camel caravan crossing orange sand dunes in the Sahara" loading="lazy">
-              <span class="card__stamp" aria-hidden="true">🐪</span>
+              <img src="images/sahara.jpg" alt="Sahra'daki turuncu kum tepelerini aşan bir kervan" loading="lazy">
             </div>
             <div class="card__body">
-              <p class="card__meta">Morocco · Nature</p>
-              <h3>Sahara</h3>
-              <p>A night under more stars than I knew existed. Silence has a sound out there.</p>
+              <p class="card__meta">Fas · Doğa</p>
+              <h3>Sahra</h3>
+              <p>Sayamayacağım kadar çok yıldızın altında bir gece. Çölün sessizliğini unutmak zor.</p>
             </div>
           </article>
         </li>
       </ul>
     </section>
 
-    <!-- ============ QUOTE (parallax photo) ============ -->
-    <section class="quote-band" aria-label="Quote">
+    <!-- Alıntı -->
+    <section class="quote-band" aria-label="Alıntı">
       <div class="container">
         <blockquote>
-          <p>“The world is a book, and those who do not travel read only one page.”</p>
-          <cite>— Saint Augustine</cite>
+          <p>“Dünya bir kitaptır; gezmeyenler onun yalnızca bir sayfasını okur.”</p>
+          <cite>— Aziz Augustinus</cite>
         </blockquote>
       </div>
     </section>
 
-    <!-- ============ HOW I TRAVEL ============ -->
+    <!-- Seyahat anlayışım -->
     <section class="section container" aria-labelledby="how-title">
       <header class="section__head">
-        <p class="eyebrow">My way</p>
-        <h2 id="how-title">How I travel</h2>
+        <p class="eyebrow">Benim tarzım</p>
+        <h2 id="how-title">Nasıl seyahat ederim?</h2>
       </header>
 
       <div class="features">
         <article class="feature">
-          <div class="feature__icon" aria-hidden="true">🎒</div>
-          <h3>Pack light</h3>
-          <p>One backpack, seven days of clothes. Everything else I need, I find on the road.</p>
+          <div class="feature__icon" aria-hidden="true">01</div>
+          <h3>Az eşya alırım</h3>
+          <p>Bir sırt çantası ve bir haftalık kıyafet yeter. İhtiyacım olan diğer şeyleri yolda bulurum.</p>
         </article>
         <article class="feature">
-          <div class="feature__icon" aria-hidden="true">🚶🏾</div>
-          <h3>Walk everywhere</h3>
-          <p>The best places are never on the map. I walk at least 15&nbsp;km a day to find them.</p>
+          <div class="feature__icon" aria-hidden="true">02</div>
+          <h3>Her yere yürürüm</h3>
+          <p>En güzel yerler çoğu zaman haritada olmaz. Onları bulmak için günde en az 15&nbsp;km yürürüm.</p>
         </article>
         <article class="feature">
-          <div class="feature__icon" aria-hidden="true">🍜</div>
-          <h3>Eat like a local</h3>
-          <p>If there is a queue of locals in front of a tiny restaurant — that's where I eat.</p>
+          <div class="feature__icon" aria-hidden="true">03</div>
+          <h3>Yerel lezzetleri denerim</h3>
+          <p>Küçük bir lokantanın önünde yerliler sıraya girdiyse, ben de orada yemek yerim.</p>
         </article>
       </div>
     </section>
 
-    <!-- ============ CALL TO ACTION ============ -->
+    <!-- İletişime davet -->
     <section class="container" aria-labelledby="cta-title">
       <div class="cta">
-        <h2 id="cta-title">Planning your next trip?</h2>
-        <p>Ask me anything — routes, budgets, where to find the best tea in Istanbul. I answer every message.</p>
-        <a class="btn btn--ghost" href="contact.html">Write to me <span class="arrow">→</span></a>
+        <h2 id="cta-title">Sıradaki yolculuğunuzu mu planlıyorsunuz?</h2>
+        <p>Rota, bütçe ya da İstanbul'da iyi çay nerede içilir… Merak ettiklerinizi yazın, her mesaja yanıt veriyorum.</p>
+        <a class="btn btn--ghost" href="contact.html">Bana yazın <span class="arrow">→</span></a>
       </div>
     </section>
 
   </main>
 
-  <!-- ============ FOOTER (same on every page) ============ -->
+  <!-- Sayfa alt bilgisi -->
   <footer class="site-footer">
     <div class="container">
       <div class="site-footer__grid">
         <div>
-          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">🌍</span> Wander Atlas</a>
-          <p>A personal travel journal built with HTML5 and CSS3 for the Web Technologies course.</p>
+          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">WA</span> Wander Atlas</a>
+          <p>Web Teknolojileri dersi için HTML5 ve CSS3 ile hazırlanmış kişisel seyahat günlüğü.</p>
         </div>
-        <nav aria-label="Footer menu">
-          <h2>Explore</h2>
+        <nav aria-label="Alt menü">
+          <h2>Keşfet</h2>
           <ul>
-            <li><a href="destinations.html">Destinations</a></li>
-            <li><a href="journal.html">Journal</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="destinations.html">Destinasyonlar</a></li>
+            <li><a href="journal.html">Gezi Günlüğü</a></li>
+            <li><a href="gallery.html">Galeri</a></li>
+            <li><a href="contact.html">İletişim</a></li>
           </ul>
         </nav>
         <div>
-          <h2>Learn</h2>
+          <h2>Kaynaklar</h2>
           <ul>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML docs ↗</a></li>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS docs ↗</a></li>
-            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML belgeleri ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS belgeleri ↗</a></li>
+            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Fotoğraflar: Unsplash ↗</a></li>
           </ul>
         </div>
       </div>
       <div class="site-footer__bottom">
         <p>© 2026 Wander Atlas · Kossi</p>
-        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">0 lines of JS</span></p>
+        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">JavaScript yok</span></p>
       </div>
     </div>
   </footer>

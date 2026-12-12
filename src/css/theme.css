@@ -1,82 +1,54 @@
-/* =====================================================================
-   🎛️  THEME.CSS — THE CONTROL PANEL
-   ---------------------------------------------------------------------
-   Every colour, font, size and speed of the whole website is stored
-   here as a CSS "custom property" (a variable). style.css only USES
-   these variables, so changing ONE line here changes EVERY page.
-
-   How to play:
-     1. Open any page in the browser.
-     2. Change a value below, save (Ctrl+S), refresh the browser (F5).
-     3. Look for the lines marked  👉 TRY  for fun ideas.
-
-   Syntax reminder:
-     --name: value;            ← create a variable (inside :root)
-     color: var(--name);       ← use it somewhere else
-   ===================================================================== */
+/* Renk, yazı tipi ve ölçü ayarları burada tutuluyor.
+   Değişkenleri style.css içindeki bileşenler kullanıyor. */
 
 :root {
-  /* ---------- 1. COLOURS --------------------------------------------- */
-  --color-ink:        #1d1a2f;   /* main text colour (very dark violet)   */
-  --color-ink-soft:   #5b5773;   /* secondary text                        */
-  --color-paper:      #fbf7f0;   /* page background (warm off-white)      */
-  --color-surface:    #ffffff;   /* cards, forms                          */
-  --color-line:       #e8e1d5;   /* thin borders                          */
+  /* Renkler */
+  --color-ink:        #1d1a2f;   /* Ana metin */
+  --color-ink-soft:   #5b5773;   /* İkincil metin */
+  --color-paper:      #fbf7f0;   /* Sayfa zemini */
+  --color-surface:    #ffffff;   /* Kart ve formlar */
+  --color-line:       #e8e1d5;   /* Kenarlıklar */
+  --color-accent:     #ff6b4a;   /* Vurgu rengi */
+  --color-accent-2:   #ffb347;   /* Degrade için ikinci renk */
+  --color-deep:       #2b3a67;   /* Alt bilgi ve koyu alanlar */
 
-  --color-accent:     #ff6b4a;   /* coral — buttons, links, highlights    */
-  --color-accent-2:   #ffb347;   /* amber — second colour of gradients    */
-  --color-deep:       #2b3a67;   /* deep night blue — footer, dark bands  */
-  /* 👉 TRY: --color-accent: #00b894;  --color-accent-2: #55efc4;  (mint)  */
-  /* 👉 TRY: --color-accent: #6c5ce7;  --color-accent-2: #fd79a8;  (candy) */
-
-  /* A gradient built from the two accent colours. Used on buttons & text */
   --gradient-sunset: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
-  /* 👉 TRY: change 135deg to 90deg or 0deg and watch the buttons        */
 
-  /* ---------- 2. FONTS ----------------------------------------------- */
-  /* Fonts are loaded from Google Fonts in the <head> of every page.     */
-  --font-display: "Fraunces", Georgia, serif;          /* big titles     */
-  --font-body:    "Inter", system-ui, sans-serif;      /* normal text    */
-  /* 👉 TRY: --font-display: "Courier New", monospace;                    */
+  /* Yazı tipleri sayfaların head bölümünde yükleniyor. */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body:    "Inter", system-ui, sans-serif;
 
-  /* clamp(MIN, PREFERRED, MAX) → the size grows with the screen width   */
-  /* but never goes below MIN or above MAX. Responsive text, no media q.  */
+  /* clamp() ile başlık boyutu ekrana göre değişiyor. */
   --size-hero:  clamp(2.8rem, 8vw, 6.5rem);
   --size-h2:    clamp(2rem, 4vw, 3.2rem);
   --size-h3:    1.35rem;
   --size-body:  1.05rem;
   --size-small: 0.875rem;
 
-  /* ---------- 3. SPACING & SHAPES ------------------------------------ */
+  /* Boşluklar ve köşe yuvarlaklıkları */
   --space-xs: 0.5rem;
   --space-s:  1rem;
   --space-m:  2rem;
   --space-l:  4rem;
   --space-xl: 7rem;
 
-  --container-width: 1180px;     /* max width of the content            */
+  --container-width: 1180px;     /* İçeriğin en geniş hâli */
 
   --radius-s: 8px;
-  --radius-m: 18px;              /* 👉 TRY: 0 for sharp, 40px for bubbly */
+  --radius-m: 18px;
   --radius-pill: 999px;
 
   --shadow-soft: 0 10px 30px -12px rgb(29 26 47 / 0.25);
   --shadow-lift: 0 25px 50px -18px rgb(29 26 47 / 0.45);
 
-  /* ---------- 4. MOTION ---------------------------------------------- */
+  /* Animasyon süreleri */
   --speed-fast: 0.2s;
-  --speed-slow: 0.6s;            /* 👉 TRY: 2s to see animations in slow-mo */
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);  /* overshoots a bit */
-  --marquee-duration: 30s;       /* speed of the scrolling city names   */
+  --speed-slow: 0.6s;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --marquee-duration: 30s;
 }
 
-/* =====================================================================
-   🌙 DARK MODE
-   This block runs automatically when the computer is set to dark mode.
-   It simply gives the SAME variables NEW values — nothing else changes.
-   👉 TRY: delete "(prefers-color-scheme: dark)" and write "all" instead
-          to force dark mode everywhere.
-   ===================================================================== */
+/* Cihazın koyu tema tercihi açıksa bu renkler kullanılıyor. */
 @media (prefers-color-scheme: dark) {
   :root {
     --color-ink:      #f3eee6;

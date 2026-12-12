@@ -1,43 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <!-- ============ HEAD: information ABOUT the page (not visible) ============ -->
+  <!-- Sayfa ayarları -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Travel stories, a 2026 timeline, a real trip budget and frequently asked questions.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
-  <title>Wander Atlas · Journal</title>
+  <meta name="description" content="Seyahat hikâyeleri, 2026 gezi takvimi, gerçek bir yolculuk bütçesi ve sık sorulan sorular.">
+  <title>Wander Atlas · Gezi Günlüğü</title>
 
-  <!-- Google Fonts: Fraunces (titles) and Inter (text) -->
+  <!-- Başlıklarda Fraunces, metinlerde Inter kullanılıyor. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Order matters: theme.css (variables) BEFORE style.css (which uses them) -->
+  <!-- Önce tema değişkenleri, ardından sayfa stilleri yükleniyor. -->
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ============ HEADER + NAVIGATION (same on every page) ============ -->
+  <!-- Üst menü -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="logo" href="index.html">
-        <span class="logo__mark" aria-hidden="true">🌍</span>
+        <span class="logo__mark" aria-hidden="true">WA</span>
         Wander Atlas
       </a>
 
-      <!-- Phone menu without JavaScript: the label toggles the checkbox -->
-      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open the menu">
+      <!-- Mobil menü JavaScript kullanmadan açılıyor. -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Menüyü aç">
       <label for="menu-toggle" class="menu-button" aria-hidden="true">☰</label>
 
-      <nav class="nav" aria-label="Main menu">
+      <nav class="nav" aria-label="Ana menü">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Home</a></li>
-          <li><a class="nav__link" href="destinations.html">Destinations</a></li>
-          <li><a class="nav__link" href="journal.html" aria-current="page">Journal</a></li>
-          <li><a class="nav__link" href="gallery.html">Gallery</a></li>
-          <li><a class="nav__link" href="contact.html">Contact</a></li>
+          <li><a class="nav__link" href="index.html">Ana Sayfa</a></li>
+          <li><a class="nav__link" href="destinations.html">Destinasyonlar</a></li>
+          <li><a class="nav__link" href="journal.html" aria-current="page">Gezi Günlüğü</a></li>
+          <li><a class="nav__link" href="gallery.html">Galeri</a></li>
+          <li><a class="nav__link" href="contact.html">İletişim</a></li>
         </ul>
       </nav>
     </div>
@@ -45,169 +44,169 @@
 
   <main>
 
-    <!-- ============ PAGE TITLE ============ -->
+    <!-- Sayfa başlığı -->
     <section class="page-hero container">
-      <p class="eyebrow">Journal</p>
-      <h1>Stories from <span class="gradient-text">the road</span></h1>
-      <p class="lead">Long reads, short notes, real budgets and the questions people ask me the most.</p>
+      <p class="eyebrow">Gezi günlüğü</p>
+      <h1>Yollardan <span class="gradient-text">hikâyeler</span></h1>
+      <p class="lead">Uzun yazılar, kısa notlar, gerçek bütçeler ve en sık sorulan sorular.</p>
     </section>
 
-    <!-- ============ FEATURED ARTICLE ============ -->
+    <!-- Öne çıkan yazı -->
     <article class="section container post-featured" aria-labelledby="post-title">
       <figure>
-        <img src="images/cappadocia.jpg" alt="Hot-air balloons floating above the valleys of Cappadocia at sunrise">
-        <figcaption>Göreme, 5:47 a.m. — the sky slowly fills with balloons.</figcaption>
+        <img src="images/cappadocia.jpg" alt="Gün doğumunda Kapadokya vadilerinin üzerinde süzülen sıcak hava balonları">
+        <figcaption>Göreme, 05.47 — gökyüzü yavaş yavaş balonlarla doluyor.</figcaption>
       </figure>
 
       <div class="post__text">
-        <p class="eyebrow">Featured story</p>
-        <h2 id="post-title">The morning the sky turned into a festival</h2>
+        <p class="eyebrow">Öne çıkan hikâye</p>
+        <h2 id="post-title">Gökyüzünün şenliğe dönüştüğü sabah</h2>
         <p class="card__meta">
-          <time datetime="2026-09-14">14 September 2026</time> · 6 min read
+          <time datetime="2026-09-14">14 Eylül 2026</time> · 6 dakikalık okuma
         </p>
         <p>
-          The alarm rang at 4:30. Outside it was cold and completely dark, and for a second I
-          asked myself why I was doing this. Twenty minutes later I was standing on a hill
-          above Göreme with a cup of tea, waiting for the first light.
+          Alarm 04.30'da çaldı. Dışarısı soğuk ve zifiri karanlıktı; bir an neden erkenden
+          kalktığımı sorguladım. Yirmi dakika sonra elimde bir bardak çayla Göreme'ye bakan
+          bir tepede, günün ilk ışıklarını bekliyordum.
         </p>
         <p>
-          Then it began: one balloon, then five, then a hundred, rising slowly in total
-          silence except for the <strong>whoosh</strong> of the burners. The rocks turned pink,
-          then orange, then gold.
+          Sonra önce bir balon, ardından beş, derken yüzlercesi yükselmeye başladı.
+          Sessizliği yalnızca ateşleme sesleri bozuyordu. Kayalar önce pembeye,
+          sonra turuncuya ve sonunda altın rengine döndü.
         </p>
         <blockquote>
-          <p>Some views you photograph. Some views you just watch, because you know a photo will never be enough.</p>
+          <p>Bazı manzaraların fotoğrafını çekersiniz. Bazılarınıysa yalnızca izlersiniz; çünkü hiçbir fotoğrafın yetmeyeceğini bilirsiniz.</p>
         </blockquote>
-        <a class="btn btn--primary" href="destinations.html">See all destinations <span class="arrow">→</span></a>
+        <a class="btn btn--primary" href="destinations.html">Tüm destinasyonları gör <span class="arrow">→</span></a>
       </div>
     </article>
 
-    <!-- ============ TIMELINE ============ -->
+    <!-- Yıl içindeki yolculuklar -->
     <section class="section container" aria-labelledby="timeline-title">
       <header class="section__head">
         <p class="eyebrow">2026</p>
-        <h2 id="timeline-title">My year in travels</h2>
+        <h2 id="timeline-title">Bir yıllık yolculuklarım</h2>
       </header>
 
       <ol class="timeline">
         <li class="timeline__item">
-          <time datetime="2026-02">February</time>
-          <h3>Istanbul, my home base</h3>
-          <p>Ferry rides between Europe and Asia every morning on my way to class. Never gets boring.</p>
+          <time datetime="2026-02">Şubat</time>
+          <h3>İstanbul, başlangıç noktam</h3>
+          <p>Derse giderken her sabah Avrupa ile Asya arasında vapur yolculuğu. İnsan hiç sıkılmıyor.</p>
         </li>
         <li class="timeline__item">
-          <time datetime="2026-04">April</time>
-          <h3>Kyoto in cherry blossom season</h3>
-          <p>Crowded, yes — but walking under pink trees at 5 a.m. is something everyone should try once.</p>
+          <time datetime="2026-04">Nisan</time>
+          <h3>Kiraz çiçekleri mevsiminde Kyoto</h3>
+          <p>Kalabalık, evet; ama sabah beşte pembe ağaçların altında yürümeyi herkes bir kez denemeli.</p>
         </li>
         <li class="timeline__item">
-          <time datetime="2026-07">July</time>
-          <h3>Utah road trip</h3>
-          <p>2,000 km in a yellow van. Two flat tyres, zero regrets.</p>
+          <time datetime="2026-07">Temmuz</time>
+          <h3>Utah'ta yolculuk</h3>
+          <p>Sarı bir karavanla 2.000 km. İki patlak lastik, hiç pişmanlık yok.</p>
         </li>
         <li class="timeline__item">
-          <time datetime="2026-09">September</time>
-          <h3>Cappadocia at sunrise</h3>
-          <p>The balloon morning you just read about above.</p>
+          <time datetime="2026-09">Eylül</time>
+          <h3>Gün doğumunda Kapadokya</h3>
+          <p>Az önce okuduğunuz balonlu sabah.</p>
         </li>
         <li class="timeline__item">
-          <time datetime="2026-11">November</time>
-          <h3>Building this website</h3>
-          <p>Learning HTML5 and CSS3 to share all of it with you. 💻</p>
+          <time datetime="2026-11">Kasım</time>
+          <h3>Bu siteyi hazırlamak</h3>
+          <p>Bu anıları paylaşmak için HTML5 ve CSS3 öğreniyorum.</p>
         </li>
       </ol>
     </section>
 
-    <!-- ============ BUDGET TABLE ============ -->
+    <!-- Kapadokya gezi bütçesi -->
     <section class="section container" aria-labelledby="budget-title">
       <header class="section__head">
-        <p class="eyebrow">Real numbers</p>
-        <h2 id="budget-title">What 3 days in Cappadocia cost me</h2>
+        <p class="eyebrow">Gerçek harcamalar</p>
+        <h2 id="budget-title">Kapadokya'da 3 gün ne kadara mal oldu?</h2>
       </header>
 
       <div class="table-wrap">
         <table>
-          <caption>Prices per person, in euros, September 2026.</caption>
+          <caption>Eylül 2026 · Kişi başı fiyatlar, avro.</caption>
           <thead>
             <tr>
-              <th scope="col">Item</th>
-              <th scope="col">Details</th>
-              <th scope="col">Price</th>
+              <th scope="col">Harcama</th>
+              <th scope="col">Açıklama</th>
+              <th scope="col">Tutar</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>🚌 Night bus</td><td>Istanbul → Göreme, return</td><td>€40</td></tr>
-            <tr><td>🛏️ Cave hotel</td><td>2 nights, breakfast included</td><td>€70</td></tr>
-            <tr><td>🎈 Balloon flight</td><td>1 hour, shared basket</td><td>€180</td></tr>
-            <tr><td>🍲 Food</td><td>Testi kebab, gözleme and lots of tea</td><td>€45</td></tr>
-            <tr><td>🥾 Hiking</td><td>Rose Valley &amp; Love Valley</td><td>€0</td></tr>
+            <tr><td>Gece otobüsü</td><td>İstanbul → Göreme, gidiş-dönüş</td><td>40 €</td></tr>
+            <tr><td>Mağara otel</td><td>2 gece, kahvaltı dâhil</td><td>70 €</td></tr>
+            <tr><td>Balon turu</td><td>1 saat, paylaşımlı sepet</td><td>180 €</td></tr>
+            <tr><td>Yemek</td><td>Testi kebabı, gözleme ve bolca çay</td><td>45 €</td></tr>
+            <tr><td>Doğa yürüyüşü</td><td>Gül Vadisi ve Aşk Vadisi</td><td>0 €</td></tr>
           </tbody>
           <tfoot>
-            <tr><td colspan="2">Total</td><td>€335</td></tr>
+            <tr><td colspan="2">Toplam</td><td>335 €</td></tr>
           </tfoot>
         </table>
       </div>
     </section>
 
-    <!-- ============ FAQ (details / summary) ============ -->
+    <!-- Sık sorulan sorular -->
     <section class="section container" aria-labelledby="faq-title">
       <header class="section__head">
-        <p class="eyebrow">FAQ</p>
-        <h2 id="faq-title">Questions people ask me</h2>
-        <p class="lead">Click a question — the &lt;details&gt; tag opens it without any JavaScript.</p>
+        <p class="eyebrow">SSS</p>
+        <h2 id="faq-title">En çok sorulan sorular</h2>
+        <p class="lead">Sorulara tıklayarak yanıtları açabilirsiniz. Bu bölüm JavaScript kullanmıyor.</p>
       </header>
 
       <div class="faq">
         <details>
-          <summary>How do you pay for all these trips?</summary>
-          <p>Student discounts, night buses, cheap guesthouses and saving a little every month. Travelling slowly is cheaper than travelling fast.</p>
+          <summary>Bu kadar yolculuğu nasıl karşılıyorsun?</summary>
+          <p>Öğrenci indirimlerinden yararlanıyor, gece otobüslerini ve uygun pansiyonları tercih ediyor, her ay biraz para biriktiriyorum. Yavaş seyahat etmek daha hesaplı.</p>
         </details>
         <details>
-          <summary>What camera do you use?</summary>
-          <p>Mostly my phone! The best camera is the one you have with you. Light and timing matter much more than equipment.</p>
+          <summary>Hangi fotoğraf makinesini kullanıyorsun?</summary>
+          <p>Çoğunlukla telefonumu. En iyi fotoğraf makinesi yanınızda olandır; ışık ve zamanlama ekipmandan çok daha önemli.</p>
         </details>
         <details>
-          <summary>Is it safe to travel alone?</summary>
-          <p>In most places, yes — with common sense. Share your plans with someone, keep a copy of your passport and trust your instincts.</p>
+          <summary>Tek başına seyahat etmek güvenli mi?</summary>
+          <p>Temel önlemleri aldığınızda çoğu yerde evet. Planınızı bir yakınınızla paylaşın, pasaportunuzun bir kopyasını yanınızda bulundurun ve içgüdülerinize güvenin.</p>
         </details>
         <details>
-          <summary>Which place should I visit first?</summary>
-          <p>Istanbul. It has a bit of everything: history, food, sea, and two continents in one city.</p>
+          <summary>İlk olarak nereyi ziyaret etmeliyim?</summary>
+          <p>İstanbul'u. Tarih, yemek, deniz ve iki kıta tek bir şehirde buluşuyor.</p>
         </details>
       </div>
     </section>
 
   </main>
 
-  <!-- ============ FOOTER (same on every page) ============ -->
+  <!-- Sayfa alt bilgisi -->
   <footer class="site-footer">
     <div class="container">
       <div class="site-footer__grid">
         <div>
-          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">🌍</span> Wander Atlas</a>
-          <p>A personal travel journal built with HTML5 and CSS3 for the Web Technologies course.</p>
+          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">WA</span> Wander Atlas</a>
+          <p>Web Teknolojileri dersi için HTML5 ve CSS3 ile hazırlanmış kişisel seyahat günlüğü.</p>
         </div>
-        <nav aria-label="Footer menu">
-          <h2>Explore</h2>
+        <nav aria-label="Alt menü">
+          <h2>Keşfet</h2>
           <ul>
-            <li><a href="destinations.html">Destinations</a></li>
-            <li><a href="journal.html">Journal</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="destinations.html">Destinasyonlar</a></li>
+            <li><a href="journal.html">Gezi Günlüğü</a></li>
+            <li><a href="gallery.html">Galeri</a></li>
+            <li><a href="contact.html">İletişim</a></li>
           </ul>
         </nav>
         <div>
-          <h2>Learn</h2>
+          <h2>Kaynaklar</h2>
           <ul>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML docs ↗</a></li>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS docs ↗</a></li>
-            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML belgeleri ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS belgeleri ↗</a></li>
+            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Fotoğraflar: Unsplash ↗</a></li>
           </ul>
         </div>
       </div>
       <div class="site-footer__bottom">
         <p>© 2026 Wander Atlas · Kossi</p>
-        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">0 lines of JS</span></p>
+        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">JavaScript yok</span></p>
       </div>
     </div>
   </footer>

@@ -1,43 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <!-- ============ HEAD: information ABOUT the page (not visible) ============ -->
+  <!-- Sayfa ayarları -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Your message has been sent.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
-  <title>Wander Atlas · Thank you</title>
+  <meta name="description" content="Mesajınız gönderildi.">
+  <title>Wander Atlas · Teşekkürler</title>
 
-  <!-- Google Fonts: Fraunces (titles) and Inter (text) -->
+  <!-- Başlıklarda Fraunces, metinlerde Inter kullanılıyor. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Order matters: theme.css (variables) BEFORE style.css (which uses them) -->
+  <!-- Önce tema değişkenleri, ardından sayfa stilleri yükleniyor. -->
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ============ HEADER + NAVIGATION (same on every page) ============ -->
+  <!-- Üst menü -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="logo" href="index.html">
-        <span class="logo__mark" aria-hidden="true">🌍</span>
+        <span class="logo__mark" aria-hidden="true">WA</span>
         Wander Atlas
       </a>
 
-      <!-- Phone menu without JavaScript: the label toggles the checkbox -->
-      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open the menu">
+      <!-- Mobil menü JavaScript kullanmadan açılıyor. -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Menüyü aç">
       <label for="menu-toggle" class="menu-button" aria-hidden="true">☰</label>
 
-      <nav class="nav" aria-label="Main menu">
+      <nav class="nav" aria-label="Ana menü">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Home</a></li>
-          <li><a class="nav__link" href="destinations.html">Destinations</a></li>
-          <li><a class="nav__link" href="journal.html">Journal</a></li>
-          <li><a class="nav__link" href="gallery.html">Gallery</a></li>
-          <li><a class="nav__link" href="contact.html">Contact</a></li>
+          <li><a class="nav__link" href="index.html">Ana Sayfa</a></li>
+          <li><a class="nav__link" href="destinations.html">Destinasyonlar</a></li>
+          <li><a class="nav__link" href="journal.html">Gezi Günlüğü</a></li>
+          <li><a class="nav__link" href="gallery.html">Galeri</a></li>
+          <li><a class="nav__link" href="contact.html">İletişim</a></li>
         </ul>
       </nav>
     </div>
@@ -45,48 +44,47 @@
 
   <main>
 
-    <!-- The contact form lands here. Look at the URL: your answers are in it! -->
+    <!-- İletişim formu gönderildikten sonra bu sayfa açılır. -->
     <section class="container thanks">
       <div>
-        <div class="thanks__plane" aria-hidden="true">✈️</div>
-        <h1>Message <span class="gradient-text">sent!</span></h1>
-        <p class="lead">Thank you for writing. Your message is on its way — I'll answer as soon as I land.</p>
-        <a class="btn btn--primary" href="index.html">Back to home <span class="arrow">→</span></a>
-        <a class="btn btn--ghost" href="destinations.html">Keep exploring</a>
+        <h1>Mesajınız <span class="gradient-text">gönderildi!</span></h1>
+        <p class="lead">Yazdığınız için teşekkürler. En kısa sürede size dönüş yapacağım.</p>
+        <a class="btn btn--primary" href="index.html">Ana sayfaya dön <span class="arrow">→</span></a>
+        <a class="btn btn--ghost" href="destinations.html">Keşfetmeye devam et</a>
       </div>
     </section>
 
   </main>
 
-  <!-- ============ FOOTER (same on every page) ============ -->
+  <!-- Sayfa alt bilgisi -->
   <footer class="site-footer">
     <div class="container">
       <div class="site-footer__grid">
         <div>
-          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">🌍</span> Wander Atlas</a>
-          <p>A personal travel journal built with HTML5 and CSS3 for the Web Technologies course.</p>
+          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">WA</span> Wander Atlas</a>
+          <p>Web Teknolojileri dersi için HTML5 ve CSS3 ile hazırlanmış kişisel seyahat günlüğü.</p>
         </div>
-        <nav aria-label="Footer menu">
-          <h2>Explore</h2>
+        <nav aria-label="Alt menü">
+          <h2>Keşfet</h2>
           <ul>
-            <li><a href="destinations.html">Destinations</a></li>
-            <li><a href="journal.html">Journal</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="destinations.html">Destinasyonlar</a></li>
+            <li><a href="journal.html">Gezi Günlüğü</a></li>
+            <li><a href="gallery.html">Galeri</a></li>
+            <li><a href="contact.html">İletişim</a></li>
           </ul>
         </nav>
         <div>
-          <h2>Learn</h2>
+          <h2>Kaynaklar</h2>
           <ul>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML docs ↗</a></li>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS docs ↗</a></li>
-            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML belgeleri ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS belgeleri ↗</a></li>
+            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Fotoğraflar: Unsplash ↗</a></li>
           </ul>
         </div>
       </div>
       <div class="site-footer__bottom">
         <p>© 2026 Wander Atlas · Kossi</p>
-        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">0 lines of JS</span></p>
+        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">JavaScript yok</span></p>
       </div>
     </div>
   </footer>

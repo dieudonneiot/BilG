@@ -1,37 +1,19 @@
-/* =====================================================================
-   STYLE.CSS — the layout and look of every page
-   ---------------------------------------------------------------------
-   Values (colours, fonts, sizes…) come from theme.css as var(--…).
-   The file is split into numbered sections. Use Ctrl+F with the
-   section number (for example "§ 7") to jump to a part.
-
-    § 1  Reset & base           § 9   Destinations + CSS-only filter
-    § 2  Typography             § 10  Journal (articles, table, FAQ)
-    § 3  Layout helpers         § 11  Gallery + CSS-only lightbox
-    § 4  Header & navigation    § 12  Contact form
-    § 5  Buttons                § 13  Thank-you page
-    § 6  Home hero + marquee    § 14  Footer
-    § 7  Cards                  § 15  Animations (@keyframes)
-    § 8  Sections (home page)   § 16  Responsive (@media)
-   ===================================================================== */
+/* Sayfaların ortak düzeni ve görünümü.
+   Renk ve ölçü değişkenleri theme.css dosyasında. */
 
 
-/* ---------------------------------------------------------------------
-   § 1  RESET & BASE
-   Browsers add their own margins and sizes. We reset them so every
-   browser starts from the same point.
-   --------------------------------------------------------------------- */
+/* § 1 — Temel sıfırlama */
 
 *,
 *::before,
 *::after {
-  box-sizing: border-box;   /* width INCLUDES padding + border = easier maths */
+  box-sizing: border-box;   /* Genişliğe kenarlık ve iç boşluk da dâhil. */
   margin: 0;
   padding: 0;
 }
 
 html {
-  scroll-behavior: smooth;  /* clicking #anchor links scrolls smoothly */
+  scroll-behavior: smooth;  /* Bağlantılara yumuşak geçiş. */
 }
 
 body {
@@ -41,12 +23,12 @@ body {
   color: var(--color-ink);
   background-color: var(--color-paper);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;       /* no sideways scrolling on phones */
+  overflow-x: hidden;       /* Telefonda yatay taşmayı önler. */
 }
 
 img {
-  display: block;           /* removes the small gap under images */
-  max-width: 100%;          /* an image is never wider than its box */
+  display: block;
+  max-width: 100%;
   height: auto;
 }
 
@@ -56,24 +38,21 @@ a {
   text-underline-offset: 3px;
 }
 
-/* Visible outline when you navigate with the keyboard (Tab key).
-   Good for accessibility — try pressing Tab on any page! */
+/* Klavyeyle gezinirken odaklanan öğe belirginleşir. */
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: var(--radius-s);
 }
 
-/* Text selected with the mouse gets our colours */
+/* Seçili metnin rengi */
 ::selection {
   background: var(--color-accent);
   color: white;
 }
 
 
-/* ---------------------------------------------------------------------
-   § 2  TYPOGRAPHY
-   --------------------------------------------------------------------- */
+/* § 2 — Yazı düzeni */
 
 h1, h2, h3, h4 {
   font-family: var(--font-display);
@@ -84,7 +63,7 @@ h1, h2, h3, h4 {
 
 h2 { font-size: var(--size-h2); }
 h3,
-.h3 { font-size: var(--size-h3); }   /* .h3 = "looks like an h3" for any tag */
+.h3 { font-size: var(--size-h3); }   /* Başlık görünümü gereken diğer öğeler için. */
 
 code {
   padding: 0.1em 0.4em;
@@ -93,9 +72,9 @@ code {
   background: var(--color-line);
 }
 
-p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
+p + p { margin-top: var(--space-s); }
 
-/* Small label written ABOVE a title:  ✦ DISCOVER */
+/* Başlıkların üzerindeki kısa etiket */
 .eyebrow {
   display: inline-block;
   font-size: var(--size-small);
@@ -106,11 +85,11 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   margin-bottom: var(--space-xs);
 }
 
-.eyebrow::before {          /* ::before inserts content with CSS only */
-  content: "✦ ";
+.eyebrow::before {            /* İçerik HTML'e eklenmeden burada gösterilir. */
+  content: "• ";
 }
 
-/* Text filled with a gradient: the background is clipped to the letters */
+/* Degrade, harflerin içinde kalır. */
 .gradient-text {
   background: var(--gradient-sunset);
   -webkit-background-clip: text;
@@ -121,22 +100,20 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 .lead {
   font-size: 1.2rem;
   color: var(--color-ink-soft);
-  max-width: 60ch;          /* "ch" = width of the "0" character → ~60 letters per line */
+  max-width: 60ch;
 }
 
 
-/* ---------------------------------------------------------------------
-   § 3  LAYOUT HELPERS
-   --------------------------------------------------------------------- */
+/* § 3 — Yerleşim yardımcıları */
 
-/* Centres content and limits its width */
+/* İçeriği ortalar ve genişliğini sınırlar. */
 .container {
   width: min(100% - 2.5rem, var(--container-width));
-  margin-inline: auto;      /* = margin-left: auto + margin-right: auto */
+  margin-inline: auto;
 }
 
 .section {
-  padding-block: var(--space-xl);   /* = padding-top + padding-bottom */
+  padding-block: var(--space-xl);
 }
 
 .section__head {
@@ -149,7 +126,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   margin-top: var(--space-s);
 }
 
-/* Hidden for eyes, but still read by screen readers */
+/* Ekranda görünmez, ekran okuyuculara açıktır. */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -160,26 +137,22 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 }
 
 
-/* ---------------------------------------------------------------------
-   § 4  HEADER & NAVIGATION
-   The header sticks to the top. The phone menu opens WITHOUT JavaScript:
-   a hidden checkbox (#menu-toggle) is ticked when you click the ☰ label,
-   and the CSS selector  #menu-toggle:checked ~ .nav  shows the menu.
-   --------------------------------------------------------------------- */
+/* § 4 — Üst menü
+   Mobil menü, JavaScript yerine gizli bir onay kutusuyla çalışır. */
 
 .site-header {
-  position: sticky;         /* stays at the top while you scroll */
+  position: sticky;
   top: 0;
-  z-index: 100;             /* above everything else */
+  z-index: 100;
   background: color-mix(in srgb, var(--color-paper) 75%, transparent);
-  backdrop-filter: blur(14px) saturate(1.4);   /* frosted-glass effect */
+  backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid var(--color-line);
 }
 
 .site-header__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;   /* logo left, menu right */
+  justify-content: space-between;
   min-height: 72px;
 }
 
@@ -196,17 +169,18 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 
 .logo__mark {
   display: grid;
-  place-items: center;      /* centres the emoji in both directions */
+  place-items: center;
   width: 40px;
   height: 40px;
   border-radius: 50%;
   background: var(--gradient-sunset);
-  font-size: 1.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
   transition: transform var(--speed-slow) var(--ease-bounce);
 }
 
 .logo:hover .logo__mark {
-  transform: rotate(360deg);   /* the globe spins on hover 🌍 */
+  transform: rotate(360deg);
 }
 
 .nav__list {
@@ -231,23 +205,20 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   background: var(--color-line);
 }
 
-/* The link of the CURRENT page has aria-current="page" in the HTML.
-   An attribute selector [ ] lets us style it differently. */
+/* Geçerli sayfanın bağlantısı HTML'de aria-current ile işaretlenir. */
 .nav__link[aria-current="page"] {
   background: var(--color-ink);
   color: var(--color-paper);
 }
 
-/* The ☰ button + its checkbox: hidden on large screens (see § 16) */
+/* Mobil menü düğmesi yalnızca dar ekranlarda gösterilir. */
 .menu-toggle,
 .menu-button {
   display: none;
 }
 
 
-/* ---------------------------------------------------------------------
-   § 5  BUTTONS
-   --------------------------------------------------------------------- */
+/* § 5 — Düğmeler */
 
 .btn {
   display: inline-flex;
@@ -266,12 +237,12 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 }
 
 .btn:hover {
-  transform: translateY(-3px) scale(1.03);   /* lifts up a little */
+  transform: translateY(-3px) scale(1.03);
   box-shadow: var(--shadow-lift);
 }
 
 .btn:active {
-  transform: translateY(0) scale(0.98);     /* pressed */
+  transform: translateY(0) scale(0.98);
 }
 
 .btn--primary {
@@ -280,12 +251,12 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 }
 
 .btn--ghost {
-  border-color: currentColor;   /* border uses the same colour as the text */
+  border-color: currentColor;
   color: inherit;
   background: transparent;
 }
 
-/* The arrow inside a button slides right on hover */
+/* Üzerine gelince ok sağa kayar. */
 .btn .arrow {
   transition: transform var(--speed-fast);
 }
@@ -294,20 +265,17 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 }
 
 
-/* ---------------------------------------------------------------------
-   § 6  HOME HERO + MARQUEE
-   --------------------------------------------------------------------- */
+/* § 6 — Ana sayfa giriş alanı ve kayan şerit */
 
 .hero {
   position: relative;
   display: grid;
   align-items: end;
-  min-height: calc(100vh - 72px);   /* full screen minus the header */
-  min-height: calc(100svh - 72px);  /* svh = correct height on phones */
+  min-height: calc(100vh - 72px);
+  min-height: calc(100svh - 72px);  /* Mobil tarayıcı çubuğunu hesaba katar. */
   padding-block: var(--space-l);
   color: white;
-  /* Two backgrounds stacked: a dark gradient ON TOP of the photo.
-     The gradient keeps the white text readable. */
+  /* Koyu degrade, fotoğrafın üzerindeki metni okunaklı tutar. */
   background:
     linear-gradient(to top, rgb(20 16 40 / 0.85) 0%, rgb(20 16 40 / 0.1) 60%),
     url("../images/galata.jpg") center / cover no-repeat;
@@ -324,7 +292,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   margin-block: var(--space-xs) var(--space-m);
 }
 
-/* Each line of the title slides in, one after the other (see § 15) */
+/* Başlık satırları sırayla görünür. */
 .hero__title > span {
   display: block;
   animation: rise-in var(--speed-slow) var(--ease-bounce) both;
@@ -345,7 +313,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   animation: rise-in var(--speed-slow) 0.6s both;
 }
 
-/* Floating "postcard" in the top-right corner */
+/* Sağ üstteki kartpostal */
 .hero__postcard {
   position: absolute;
   top: var(--space-l);
@@ -363,7 +331,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 
 .hero__postcard img {
   aspect-ratio: 4 / 3;
-  object-fit: cover;          /* fills the box without stretching */
+  object-fit: cover;
   border-radius: 3px;
 }
 
@@ -374,7 +342,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   margin-top: 6px;
 }
 
-/* Little mouse icon that bounces: "scroll down" */
+/* Sayfayı aşağı kaydırma işareti */
 .scroll-hint {
   position: absolute;
   bottom: var(--space-m);
@@ -398,15 +366,13 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   animation: scroll-dot 1.8s infinite;
 }
 
-/* MARQUEE: a band of words that scrolls forever.
-   The list is written TWICE in the HTML; we move it by -50% so the
-   second copy takes the place of the first → no visible jump. */
+/* Liste HTML'de iki kez yazıldığı için animasyon kesintisiz döner. */
 .marquee {
   overflow: hidden;
   padding-block: 1.1rem;
   background: var(--color-ink);
   color: var(--color-paper);
-  /* mask fades the left and right edges */
+  /* Şeridin kenarlarını yumuşakça soldurur. */
   mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
@@ -422,27 +388,22 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 }
 
 .marquee:hover .marquee__track {
-  animation-play-state: paused;   /* hover to pause */
+  animation-play-state: paused;
 }
 
 .marquee__track li::after {
-  content: "✺";
+  content: "•";
   margin-left: 3rem;
   color: var(--color-accent);
   font-style: normal;
 }
 
 
-/* ---------------------------------------------------------------------
-   § 7  CARDS
-   A destination card: photo + text. The photo zooms on hover, the
-   whole card lifts. Used on the home page and the destinations page.
-   --------------------------------------------------------------------- */
+/* § 7 — Destinasyon kartları */
 
 .card-grid {
   display: grid;
-  /* As many columns of at least 280px as fit. No media query needed!
-     👉 TRY: change 280px to 400px and resize the window. */
+  /* Kart sayısı pencere genişliğine göre kendiliğinden belirlenir. */
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: var(--space-m);
   list-style: none;
@@ -454,7 +415,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   flex-direction: column;
   background: var(--color-surface);
   border-radius: var(--radius-m);
-  overflow: hidden;           /* the zoomed image stays inside the corners */
+  overflow: hidden;
   box-shadow: var(--shadow-soft);
   transition:
     transform var(--speed-slow) var(--ease-bounce),
@@ -483,32 +444,11 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   transform: scale(1.1);
 }
 
-/* Round "stamp" with a country flag, rotated like a passport stamp */
-.card__stamp {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  font-size: 1.6rem;
-  background: rgb(255 255 255 / 0.9);
-  border: 2px dashed var(--color-accent);
-  border-radius: 50%;
-  transform: rotate(-12deg);
-  transition: transform var(--speed-slow) var(--ease-bounce);
-}
-
-.card:hover .card__stamp {
-  transform: rotate(10deg) scale(1.15);
-}
-
 .card__body {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  flex: 1;                    /* fills the remaining height of the card */
+  flex: 1;
   padding: 1.4rem 1.5rem 1.6rem;
 }
 
@@ -525,7 +465,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: auto;           /* pushes the tags to the bottom of the card */
+  margin-top: auto;
   padding-top: 0.6rem;
   list-style: none;
 }
@@ -540,11 +480,9 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 }
 
 
-/* ---------------------------------------------------------------------
-   § 8  SECTIONS OF THE HOME PAGE
-   --------------------------------------------------------------------- */
+/* § 8 — Ana sayfa bölümleri */
 
-/* --- Stats strip: 4 numbers in a row --- */
+/* İstatistikler */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -567,7 +505,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   letter-spacing: 0.12em;
 }
 
-/* --- "How I travel": 3 feature boxes --- */
+/* Seyahat tercihleri */
 .features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -593,7 +531,8 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   width: 64px;
   height: 64px;
   margin-bottom: var(--space-s);
-  font-size: 1.9rem;
+  font-size: 1.2rem;
+  font-weight: 700;
   border-radius: var(--radius-m);
   background: var(--gradient-sunset);
 }
@@ -601,7 +540,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 .feature h3 { margin-bottom: 0.5rem; }
 .feature p  { color: var(--color-ink-soft); }
 
-/* --- Big quote on a photo that stays still while you scroll --- */
+/* Kaydırırken sabit kalan fotoğraf üzerindeki alıntı */
 .quote-band {
   padding-block: var(--space-xl);
   color: white;
@@ -609,7 +548,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   background:
     linear-gradient(rgb(29 26 47 / 0.55), rgb(29 26 47 / 0.55)),
     url("../images/cappadocia.jpg") center / cover;
-  background-attachment: fixed;   /* "parallax": the photo doesn't move */
+  background-attachment: fixed;
 }
 
 .quote-band blockquote {
@@ -632,7 +571,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   opacity: 0.85;
 }
 
-/* --- Call-to-action box at the bottom of the home page --- */
+/* Ana sayfanın sonundaki iletişim alanı */
 .cta {
   position: relative;
   padding: var(--space-l) var(--space-m);
@@ -644,7 +583,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   isolation: isolate;
 }
 
-/* Two decorative circles drawn with pseudo-elements */
+/* Dekoratif daireler */
 .cta::before,
 .cta::after {
   content: "";
@@ -668,9 +607,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 }
 
 
-/* ---------------------------------------------------------------------
-   INNER PAGE HEADER (all pages except home)
-   --------------------------------------------------------------------- */
+/* Ana sayfa dışındaki sayfaların başlık alanı */
 
 .page-hero {
   position: relative;
@@ -680,11 +617,11 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   isolation: isolate;
 }
 
-/* A soft coloured "blob" behind the title, made with a radial gradient */
+/* Başlık arkasındaki yumuşak renk geçişi */
 .page-hero::before {
   content: "";
   position: absolute;
-  inset: -40% 10% auto;       /* top / left-right / bottom */
+  inset: -40% 10% auto;       /* Üst, sağ-sol ve alt boşluk. */
   height: 140%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--color-accent-2) 45%, transparent), transparent);
   filter: blur(30px);
@@ -702,14 +639,8 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 }
 
 
-/* ---------------------------------------------------------------------
-   § 9  DESTINATIONS + CSS-ONLY FILTER
-   The filter buttons are <label>s of hidden radio buttons. The parent
-   selector :has() checks which radio is checked and hides the cards
-   that don't match.   Example in plain words:
-   "IF the .destinations box HAS #filter-city checked,
-    THEN hide every .card whose data-type is NOT city."
-   --------------------------------------------------------------------- */
+/* § 9 — Destinasyonlar ve CSS filtresi
+   :has() seçicisi işaretli kategoriye uymayan kartları gizler. */
 
 .filter {
   display: flex;
@@ -722,7 +653,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
 
 .filter input {
   position: absolute;
-  opacity: 0;               /* invisible, but still usable by keyboard */
+  opacity: 0;
 }
 
 .filter label {
@@ -739,7 +670,7 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   border-color: var(--color-accent);
 }
 
-/* "+" = the element right after. The label after a checked radio: */
+/* İşaretli seçeneğin yanındaki etiket seçili görünür. */
 .filter input:checked + label {
   background: var(--color-ink);
   border-color: var(--color-ink);
@@ -757,17 +688,15 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   display: none;
 }
 
-/* Cards that stay visible pop in again */
+/* Görünür kartlar kısa bir animasyonla belirir. */
 .destinations .card {
   animation: pop-in var(--speed-slow) var(--ease-bounce) both;
 }
 
 
-/* ---------------------------------------------------------------------
-   § 10  JOURNAL (articles, timeline, table, FAQ)
-   --------------------------------------------------------------------- */
+/* § 10 — Gezi günlüğü */
 
-/* Featured article: photo on the left, text on the right */
+/* Öne çıkan yazı */
 .post-featured {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -787,11 +716,11 @@ p + p { margin-top: var(--space-s); }   /* space between two paragraphs */
   width: 100%;
 }
 
-/* A coloured frame offset behind the photo */
+/* Fotoğrafın arkasındaki renkli çerçeve */
 .post-featured figure::before {
   content: "";
   position: absolute;
-  inset: -22px 22px 52px -22px;   /* top right bottom left */
+  inset: -22px 22px 52px -22px;   /* Üst, sağ, alt ve sol boşluk. */
   border: 3px solid var(--color-accent);
   border-radius: var(--radius-m);
   z-index: -1;
@@ -817,8 +746,7 @@ figcaption {
   font-style: italic;
 }
 
-/* "Drop cap": the paragraph right after the date (+ = next sibling)
-   gets a huge first letter */
+/* Yazının ilk harfi büyütülür. */
 .post-featured .card__meta + p::first-letter {
   float: left;
   margin: 0.1em 0.12em 0 0;
@@ -828,7 +756,7 @@ figcaption {
   color: var(--color-accent);
 }
 
-/* --- Timeline: a vertical line with dots --- */
+/* Zaman çizelgesi */
 .timeline {
   position: relative;
   max-width: 760px;
@@ -836,7 +764,7 @@ figcaption {
   list-style: none;
 }
 
-.timeline::before {           /* the vertical line */
+.timeline::before {           /* Zaman çizelgesinin dikey çizgisi */
   content: "";
   position: absolute;
   top: 0;
@@ -851,7 +779,7 @@ figcaption {
   padding: 0 0 var(--space-m) 64px;
 }
 
-.timeline__item::before {     /* the dot */
+.timeline__item::before {     /* Tarihin yanındaki nokta */
   content: "";
   position: absolute;
   top: 6px;
@@ -885,16 +813,16 @@ figcaption {
   color: var(--color-ink-soft);
 }
 
-/* --- Budget table --- */
+/* Bütçe tablosu */
 .table-wrap {
-  overflow-x: auto;           /* the table can scroll sideways on phones */
+  overflow-x: auto;           /* Dar ekranda tablo yatay kaydırılabilir. */
   border-radius: var(--radius-m);
   box-shadow: var(--shadow-soft);
 }
 
 table {
   width: 100%;
-  border-collapse: collapse;  /* merges the double borders into one */
+  border-collapse: collapse;  /* Hücre kenarlıklarını birleştirir. */
   background: var(--color-surface);
   min-width: 560px;
 }
@@ -918,7 +846,7 @@ thead th {
   font-weight: 600;
 }
 
-tbody tr:nth-child(even) {   /* zebra stripes: every second row */
+tbody tr:nth-child(even) {   /* Satırları dönüşümlü renklendirir. */
   background: color-mix(in srgb, var(--color-line) 45%, transparent);
 }
 
@@ -936,7 +864,7 @@ th:last-child {
   text-align: right;
 }
 
-/* --- FAQ: <details> opens and closes WITHOUT JavaScript --- */
+/* Sık sorulan sorular; details öğesi JavaScript gerektirmez. */
 .faq {
   max-width: 760px;
   margin-inline: auto;
@@ -962,7 +890,7 @@ th:last-child {
   align-items: center;
   font-weight: 700;
   cursor: pointer;
-  list-style: none;           /* removes the default triangle */
+  list-style: none;           /* Tarayıcının varsayılan işaretini kaldırır. */
 }
 
 .faq summary::-webkit-details-marker { display: none; }
@@ -975,7 +903,7 @@ th:last-child {
 }
 
 .faq details[open] summary::after {
-  transform: rotate(45deg);   /* "+" becomes "×" */
+  transform: rotate(45deg);
 }
 
 .faq details p {
@@ -984,19 +912,14 @@ th:last-child {
 }
 
 
-/* ---------------------------------------------------------------------
-   § 11  GALLERY + CSS-ONLY LIGHTBOX
-   - The grid is a "masonry-like" layout: some photos span 2 rows/columns.
-   - Clicking a photo goes to #photo-3 (for example). The :target
-     selector styles the element whose id is in the URL → the lightbox
-     appears. Clicking "×" goes to #gallery → it disappears again.
-   --------------------------------------------------------------------- */
+/* § 11 — Galeri ve CSS ile açılan fotoğraflar
+   Bağlantıdaki kimlik :target seçicisiyle bulunur. */
 
 .gallery {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-auto-rows: 220px;
-  grid-auto-flow: dense;      /* fills the holes automatically */
+  grid-auto-flow: dense;      /* Boşlukları otomatik yerleştirmeyle doldurur. */
   gap: 14px;
   list-style: none;
 }
@@ -1027,7 +950,7 @@ th:last-child {
   transition: transform var(--speed-slow), filter var(--speed-slow);
 }
 
-/* Caption that slides up from the bottom on hover */
+/* Fotoğraf notu üzerine gelince yukarı çıkar. */
 .gallery a span {
   position: absolute;
   inset: auto 0 0 0;
@@ -1050,15 +973,14 @@ th:last-child {
   transform: translateY(0);
 }
 
-/* When one photo is hovered, the others become grey.
-   :has(a:hover) = "the gallery contains a hovered link" */
+/* Üzerine gelinen fotoğraf dışındakiler soluklaşır. */
 .gallery:has(a:hover) a:not(:hover) img {
   filter: grayscale(1) brightness(0.8);
 }
 
 .lightbox {
   position: fixed;
-  inset: 0;                   /* covers the whole screen */
+  inset: 0;                   /* Tüm ekranı kaplar. */
   z-index: 200;
   display: grid;
   place-items: center;
@@ -1121,9 +1043,7 @@ th:last-child {
 .lightbox__nav--next { right: 20px; top: 50%; translate: 0 -50%; }
 
 
-/* ---------------------------------------------------------------------
-   § 12  CONTACT FORM
-   --------------------------------------------------------------------- */
+/* § 12 — İletişim formu */
 
 .contact-layout {
   display: grid;
@@ -1133,7 +1053,7 @@ th:last-child {
 }
 
 .contact-info {
-  position: sticky;           /* stays visible while you scroll the form */
+  position: sticky;           /* Form kaydırılırken sabit kalır. */
   top: 100px;
   padding: var(--space-m);
   border-radius: var(--radius-m);
@@ -1161,7 +1081,7 @@ th:last-child {
 
 .form {
   display: grid;
-  grid-template-columns: 1fr 1fr;   /* two columns of fields */
+  grid-template-columns: 1fr 1fr;   /* Form alanları iki sütuna yerleşir. */
   gap: 1.3rem;
   padding: var(--space-m);
   border-radius: var(--radius-m);
@@ -1178,7 +1098,7 @@ th:last-child {
 .form__field--full,
 .form fieldset,
 .form .btn {
-  grid-column: 1 / -1;        /* from the first to the last column = full width */
+  grid-column: 1 / -1;        /* Bu alanlar iki sütunun tamamını kaplar. */
 }
 
 .form label,
@@ -1187,7 +1107,7 @@ th:last-child {
   font-size: 0.95rem;
 }
 
-/* The red * after required fields, added by CSS */
+/* Zorunlu alanların yanındaki yıldız */
 .form__field:has(:required) > label::after {
   content: " *";
   color: var(--color-accent);
@@ -1219,8 +1139,7 @@ th:last-child {
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 20%, transparent);
 }
 
-/* :user-invalid = the field is wrong AND the user already touched it.
-   (Plain :invalid would make empty fields red before you even type.) */
+/* Hata rengi, kullanıcı alana dokunduktan sonra gösterilir. */
 .form :user-invalid {
   border-color: #e0245e;
 }
@@ -1239,7 +1158,7 @@ th:last-child {
   padding-inline: 0.5rem;
 }
 
-/* Radio "chips": the real radio is hidden, the label looks like a button */
+/* Radyo düğmeleri etiket biçiminde gösterilir. */
 .choices {
   display: flex;
   flex-wrap: wrap;
@@ -1273,7 +1192,7 @@ th:last-child {
   outline-offset: 2px;
 }
 
-/* accent-color: one line to recolour checkboxes and sliders */
+/* Onay kutusu ve kaydırıcının rengi */
 .form input[type="checkbox"],
 .form input[type="range"] {
   accent-color: var(--color-accent);
@@ -1307,20 +1226,13 @@ th:last-child {
 }
 
 
-/* ---------------------------------------------------------------------
-   § 13  THANK-YOU PAGE
-   --------------------------------------------------------------------- */
+/* § 13 — Teşekkür sayfası */
 
 .thanks {
   display: grid;
   place-items: center;
   min-height: 70vh;
   text-align: center;
-}
-
-.thanks__plane {
-  font-size: 5rem;
-  animation: fly 3s ease-in-out infinite;
 }
 
 .thanks h1 {
@@ -1337,9 +1249,7 @@ th:last-child {
 }
 
 
-/* ---------------------------------------------------------------------
-   § 14  FOOTER
-   --------------------------------------------------------------------- */
+/* § 14 — Sayfa alt bilgisi */
 
 .site-footer {
   margin-top: var(--space-xl);
@@ -1403,11 +1313,7 @@ th:last-child {
 }
 
 
-/* ---------------------------------------------------------------------
-   § 15  ANIMATIONS
-   @keyframes describe the steps of an animation. Elements use them
-   with:  animation: NAME DURATION TIMING DELAY ITERATIONS;
-   --------------------------------------------------------------------- */
+/* § 15 — Animasyonlar */
 
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(40px); }
@@ -1439,12 +1345,7 @@ th:last-child {
   50%      { transform: scale(1.15); opacity: 0.6; }
 }
 
-@keyframes fly {
-  0%, 100% { transform: translate(0, 0) rotate(-8deg); }
-  50%      { transform: translate(30px, -20px) rotate(6deg); }
-}
-
-/* Respect people who turned OFF animations in their system settings */
+/* Sisteminde hareket azaltmayı seçenler için animasyonlar kapatılır. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1457,13 +1358,9 @@ th:last-child {
 }
 
 
-/* ---------------------------------------------------------------------
-   § 16  RESPONSIVE DESIGN
-   @media (max-width: X) → the rules inside only apply when the screen
-   is narrower than X. Resize your browser window to watch it change!
-   --------------------------------------------------------------------- */
+/* § 16 — Farklı ekran genişliklerine uyum */
 
-/* ---- Tablets ---- */
+/* Tabletler */
 @media (max-width: 960px) {
   .features,
   .site-footer__grid {
@@ -1493,13 +1390,13 @@ th:last-child {
   }
 }
 
-/* ---- Phones ---- */
+/* Telefonlar */
 @media (max-width: 720px) {
   :root {
     --space-xl: 4.5rem;
   }
 
-  /* The checkbox stays invisible but can be reached with the Tab key */
+  /* Gizli olsa da klavyeyle erişilebilir. */
   .menu-toggle {
     display: block;
     position: absolute;
@@ -1508,7 +1405,7 @@ th:last-child {
     height: 1px;
   }
 
-  /* The ☰ button appears */
+  /* Menü düğmesi */
   .menu-button {
     display: grid;
     place-items: center;
@@ -1520,7 +1417,7 @@ th:last-child {
     cursor: pointer;
   }
 
-  /* The menu is a panel under the header, closed by default */
+  /* Menü varsayılan olarak kapalıdır. */
   .nav {
     position: absolute;
     top: 100%;
@@ -1529,9 +1426,9 @@ th:last-child {
     background: var(--color-paper);
     border-bottom: 1px solid var(--color-line);
     box-shadow: var(--shadow-soft);
-    /* Closed: 0 height, nothing visible */
+    /* Kapalı menü görünmez. */
     clip-path: inset(0 0 100% 0);
-    visibility: hidden;         /* closed links can't be reached with Tab */
+    visibility: hidden;         /* Kapalı bağlantılar klavyeyle seçilemez. */
     transition: clip-path var(--speed-slow) ease, visibility var(--speed-slow);
   }
 
@@ -1545,7 +1442,7 @@ th:last-child {
     font-size: 1.1rem;
   }
 
-  /* "~" = any sibling AFTER. When the checkbox is ticked, open the menu */
+  /* Onay kutusu seçilince menü açılır. */
   .menu-toggle:checked ~ .nav {
     clip-path: inset(0 0 0 0);
     visibility: visible;
@@ -1566,11 +1463,11 @@ th:last-child {
   }
 
   .post-featured figure::before {
-    inset: -10px 10px 52px -10px;   /* smaller frame so it fits the screen */
+    inset: -10px 10px 52px -10px;       /* Çerçeve küçük ekrana göre daraltılır. */
   }
 
   .quote-band {
-    background-attachment: scroll;  /* "fixed" is buggy on phones */
+    background-attachment: scroll;
   }
 
   .scroll-hint {
@@ -1584,12 +1481,12 @@ th:last-child {
   }
 }
 
-/* On the photo of the hero, the coral label is too dark → use amber */
+/* Kapak görselinde daha okunaklı olması için vurgu rengini değiştir. */
 .hero .eyebrow {
   color: var(--color-accent-2);
 }
 
-/* The two <p> of the footer bottom row sit side by side → no extra top space */
+/* Alt bilgi satırındaki paragraflar yan yana durur. */
 .site-footer__bottom p + p {
   margin-top: 0;
 }

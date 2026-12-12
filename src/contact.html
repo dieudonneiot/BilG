@@ -1,43 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
-  <!-- ============ HEAD: information ABOUT the page (not visible) ============ -->
+  <!-- Sayfa ayarları -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Send a message to Wander Atlas about your next trip.">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌍</text></svg>">
-  <title>Wander Atlas · Contact</title>
+  <meta name="description" content="Bir sonraki yolculuğunuz hakkında Wander Atlas'a mesaj gönderin.">
+  <title>Wander Atlas · İletişim</title>
 
-  <!-- Google Fonts: Fraunces (titles) and Inter (text) -->
+  <!-- Başlıklarda Fraunces, metinlerde Inter kullanılıyor. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Order matters: theme.css (variables) BEFORE style.css (which uses them) -->
+  <!-- Önce tema değişkenleri, ardından sayfa stilleri yükleniyor. -->
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ============ HEADER + NAVIGATION (same on every page) ============ -->
+  <!-- Üst menü -->
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="logo" href="index.html">
-        <span class="logo__mark" aria-hidden="true">🌍</span>
+        <span class="logo__mark" aria-hidden="true">WA</span>
         Wander Atlas
       </a>
 
-      <!-- Phone menu without JavaScript: the label toggles the checkbox -->
-      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Open the menu">
+      <!-- Mobil menü JavaScript kullanmadan açılıyor. -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Menüyü aç">
       <label for="menu-toggle" class="menu-button" aria-hidden="true">☰</label>
 
-      <nav class="nav" aria-label="Main menu">
+      <nav class="nav" aria-label="Ana menü">
         <ul class="nav__list">
-          <li><a class="nav__link" href="index.html">Home</a></li>
-          <li><a class="nav__link" href="destinations.html">Destinations</a></li>
-          <li><a class="nav__link" href="journal.html">Journal</a></li>
-          <li><a class="nav__link" href="gallery.html">Gallery</a></li>
-          <li><a class="nav__link" href="contact.html" aria-current="page">Contact</a></li>
+          <li><a class="nav__link" href="index.html">Ana Sayfa</a></li>
+          <li><a class="nav__link" href="destinations.html">Destinasyonlar</a></li>
+          <li><a class="nav__link" href="journal.html">Gezi Günlüğü</a></li>
+          <li><a class="nav__link" href="gallery.html">Galeri</a></li>
+          <li><a class="nav__link" href="contact.html" aria-current="page">İletişim</a></li>
         </ul>
       </nav>
     </div>
@@ -45,127 +44,126 @@
 
   <main>
 
-    <!-- ============ PAGE TITLE ============ -->
+    <!-- Sayfa başlığı -->
     <section class="page-hero container">
-      <p class="eyebrow">Contact</p>
-      <h1>Let's <span class="gradient-text">talk travel</span></h1>
-      <p class="lead">Questions, ideas, or a place I absolutely must see? Send me a message.</p>
+      <p class="eyebrow">İletişim</p>
+      <h1>Seyahat üzerine <span class="gradient-text">konuşalım</span></h1>
+      <p class="lead">Sorularınız, önerileriniz ya da mutlaka görmem gereken bir yer mi var? Bana yazın.</p>
     </section>
 
-    <!-- ============ INFO + FORM ============ -->
+    <!-- İletişim bilgileri ve form -->
     <section class="container contact-layout">
 
       <aside class="contact-info">
-        <h2>Say hello 👋</h2>
-        <p>I usually answer within two days — faster if you tell me about a good restaurant.</p>
+        <h2>Merhaba deyin</h2>
+        <p>Genellikle iki gün içinde yanıt veriyorum. Güzel bir restoran öneriniz varsa daha da hızlı!</p>
         <ul>
-          <li>📍 Istanbul, Türkiye</li>
-          <li>✉️ <a href="mailto:hello@wanderatlas.example">hello@wanderatlas.example</a></li>
-          <li>🕐 Mon – Fri, 10:00 – 18:00</li>
+          <li>İstanbul, Türkiye</li>
+          <li><a href="mailto:hello@wanderatlas.example">hello@wanderatlas.example</a></li>
+          <li>Hafta içi, 10.00–18.00</li>
         </ul>
       </aside>
 
-      <!-- The form sends its data to thanks.html (method="get" puts the
-           answers in the URL — look at the address bar after sending!).
-           "required", type="email", minlength… are checked by the browser itself. -->
+      <!-- Form gönderilince teşekkür sayfası açılır. Zorunlu alanları
+           ve e-posta biçimini tarayıcı kendisi denetler. -->
       <form class="form" action="thanks.html" method="get">
 
         <div class="form__field">
-          <label for="name">Your name</label>
-          <input type="text" id="name" name="name" placeholder="Ada Lovelace" autocomplete="name" required minlength="2">
+          <label for="name">Adınız</label>
+          <input type="text" id="name" name="name" placeholder="Ad Soyad" autocomplete="name" required minlength="2">
         </div>
 
         <div class="form__field">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" placeholder="ada@example.com" autocomplete="email" required>
+          <label for="email">E-posta</label>
+          <input type="email" id="email" name="email" placeholder="ornek@posta.com" autocomplete="email" required>
         </div>
 
         <div class="form__field">
-          <label for="destination">Dream destination</label>
+          <label for="destination">Hayalinizdeki destinasyon</label>
           <select id="destination" name="destination">
-            <option value="">— Choose one —</option>
-            <optgroup label="Cities">
-              <option>Istanbul</option>
+            <option value="">— Bir yer seçin —</option>
+            <optgroup label="Şehirler">
+              <option>İstanbul</option>
               <option>Kyoto</option>
               <option>Paris</option>
             </optgroup>
-            <optgroup label="Nature">
-              <option>Cappadocia</option>
-              <option>Sahara</option>
+            <optgroup label="Doğa">
+              <option>Kapadokya</option>
+              <option>Sahra</option>
               <option>Yukon</option>
             </optgroup>
-            <optgroup label="Coast">
-              <option>Iceland</option>
+            <optgroup label="Sahil">
+              <option>İzlanda</option>
               <option>El Nido</option>
             </optgroup>
           </select>
         </div>
 
         <div class="form__field">
-          <label for="date">When do you want to go?</label>
+          <label for="date">Ne zaman gitmek istiyorsunuz?</label>
           <input type="date" id="date" name="date">
         </div>
 
         <fieldset>
-          <legend>What kind of traveller are you?</legend>
+          <legend>Nasıl bir gezginsiniz?</legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="style" value="explorer" checked><span>🧭 Explorer</span></label>
-            <label class="choice"><input type="radio" name="style" value="foodie"><span>🍜 Foodie</span></label>
-            <label class="choice"><input type="radio" name="style" value="photographer"><span>📷 Photographer</span></label>
-            <label class="choice"><input type="radio" name="style" value="relaxer"><span>🏖️ Beach lover</span></label>
+            <label class="choice"><input type="radio" name="style" value="explorer" checked><span>Kaşif</span></label>
+            <label class="choice"><input type="radio" name="style" value="foodie"><span>Yemek meraklısı</span></label>
+            <label class="choice"><input type="radio" name="style" value="photographer"><span>Fotoğrafçı</span></label>
+            <label class="choice"><input type="radio" name="style" value="relaxer"><span>Deniz ve dinlenme tutkunu</span></label>
           </div>
         </fieldset>
 
         <div class="form__field form__field--full">
-          <label for="budget">Budget per day</label>
+          <label for="budget">Günlük bütçe</label>
           <input type="range" id="budget" name="budget" min="20" max="300" step="10" value="80">
-          <div class="range-labels" aria-hidden="true"><span>€20 · backpacker</span><span>€300 · luxury</span></div>
+          <div class="range-labels" aria-hidden="true"><span>20 € · ekonomik</span><span>300 € · lüks</span></div>
         </div>
 
         <div class="form__field form__field--full">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" placeholder="Tell me about your trip…" required minlength="10"></textarea>
+          <label for="message">Mesajınız</label>
+          <textarea id="message" name="message" placeholder="Yolculuğunuzdan bahsedin…" required minlength="10"></textarea>
         </div>
 
         <div class="form__field form__field--full">
-          <label class="checkbox"><input type="checkbox" name="newsletter" value="yes"> Send me new stories once a month</label>
+          <label class="checkbox"><input type="checkbox" name="newsletter" value="yes"> Ayda bir yeni hikâyelerden haberdar et</label>
         </div>
 
-        <button class="btn btn--primary" type="submit">Send message <span class="arrow">✈</span></button>
+        <button class="btn btn--primary" type="submit">Mesajı gönder <span class="arrow">→</span></button>
       </form>
     </section>
 
   </main>
 
-  <!-- ============ FOOTER (same on every page) ============ -->
+  <!-- Sayfa alt bilgisi -->
   <footer class="site-footer">
     <div class="container">
       <div class="site-footer__grid">
         <div>
-          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">🌍</span> Wander Atlas</a>
-          <p>A personal travel journal built with HTML5 and CSS3 for the Web Technologies course.</p>
+          <a class="logo" href="index.html"><span class="logo__mark" aria-hidden="true">WA</span> Wander Atlas</a>
+          <p>Web Teknolojileri dersi için HTML5 ve CSS3 ile hazırlanmış kişisel seyahat günlüğü.</p>
         </div>
-        <nav aria-label="Footer menu">
-          <h2>Explore</h2>
+        <nav aria-label="Alt menü">
+          <h2>Keşfet</h2>
           <ul>
-            <li><a href="destinations.html">Destinations</a></li>
-            <li><a href="journal.html">Journal</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html">Contact</a></li>
+            <li><a href="destinations.html">Destinasyonlar</a></li>
+            <li><a href="journal.html">Gezi Günlüğü</a></li>
+            <li><a href="gallery.html">Galeri</a></li>
+            <li><a href="contact.html">İletişim</a></li>
           </ul>
         </nav>
         <div>
-          <h2>Learn</h2>
+          <h2>Kaynaklar</h2>
           <ul>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML docs ↗</a></li>
-            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS docs ↗</a></li>
-            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Photos: Unsplash ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">MDN HTML belgeleri ↗</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener">MDN CSS belgeleri ↗</a></li>
+            <li><a href="https://unsplash.com" target="_blank" rel="noopener">Fotoğraflar: Unsplash ↗</a></li>
           </ul>
         </div>
       </div>
       <div class="site-footer__bottom">
         <p>© 2026 Wander Atlas · Kossi</p>
-        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">0 lines of JS</span></p>
+        <p><span class="badge">HTML5</span> <span class="badge">CSS3</span> <span class="badge">JavaScript yok</span></p>
       </div>
     </div>
   </footer>
