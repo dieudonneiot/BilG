@@ -2,7 +2,8 @@
 
 **Ders:** Web Teknolojileri — HTML ve CSS Dönem Ödevi
 **Seçenek:** A — Bireysel Web Sitesi Geliştirme
-**Öğrenci:** Kossi _SOYADI_ <!-- ✏️ Ad-soyadınızı buraya yazın -->
+**Öğrenci:** KOSSI DIEUDONNE AFANGNIAKOSSOU
+**Öğrenci No:** 25120205106
 
 Wander Atlas, şehirler, çöller ve sahiller üzerine hikâyeler, fotoğraflar ve gezi ipuçları paylaşan kişisel bir seyahat günlüğüdür. Site yalnızca **HTML5** ve **CSS3** ile geliştirilmiştir. **JavaScript kullanılmamıştır.** Menü, filtre, galeri ve SSS gibi etkileşimli bölümlerin tamamı CSS ile çalışır.
 
