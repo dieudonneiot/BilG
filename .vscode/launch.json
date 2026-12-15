@@ -3,7 +3,7 @@
   "configurations": [
     {
       "name": "Siteyi Chrome'da aç",
-      "type": "pwa-chrome",
+      "type": "chrome",
       "request": "launch",
       "file": "${workspaceFolder}/src/index.html"
     }
